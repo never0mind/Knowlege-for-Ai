@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Node / Web
+node_modules/
+dist/
+build/
+.next/
+out/
+.turbo/
+npm-debug.log*
+
+# Env / Secrets
+.env
+.env.local
+.env.*.local
+
+# IDE / Logs
+*.log
+.vscode/
+.idea/
