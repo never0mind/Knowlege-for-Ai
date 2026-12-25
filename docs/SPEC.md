@@ -25,7 +25,8 @@
 ## 2. Целевой стек v1 (единый для всех чатов)
 - **Фреймворк:** Next.js (App Router, TypeScript) + Tailwind CSS.
 - **База данных:** PostgreSQL (через управляемый российский PaaS с автодеплоем из GitHub и авто-HTTPS для PWA, чтобы сайт стабильно открывался с телефона в РФ без VPN).
-- **ORM / Валидация:** Drizzle ORM (или Prisma — фиксируется при старте кода) + **Zod** для валидации всех JSON-файлов контента на этапе `npm run build`.
+- **ORM / Валидация:** **Drizzle ORM** + **Zod** для валидации всех JSON-файлов контента на этапе `npm run build`.
+- **Хостинг (целевой профиль):** управляемый российский PaaS с автодеплоем из GitHub, управляемым Postgres и авто-HTTPS для PWA (конкретный провайдер фиксируется тестом доступности с мобильного в РФ перед стартом кода).
 - **Мобильный UX (iOS Safari):** обязательны `100dvh`, `env(safe-area-inset-bottom)`, `font-size >= 16px` в полях ввода, сохранение черновиков заметок в `localStorage` до `200 OK`.
 
 ---
@@ -33,18 +34,21 @@
 ## 3. Минимальная схема БД (Postgres)
 Вся работа с БД идёт строго через серверные обработчики с фильтрацией `WHERE user_id = session.userId`:
 - `users` (`id`, `login`, `password_hash`, `created_at`)
-- `user_progress` (`id`, `user_id`, `unit_id`, `status`, `mastery_score`, `next_review_at`, `updated_at`)
+- `user_progress` (`id`, `user_id`, `unit_id`, `status`, `mastery_score`, `chat_insight` *(опц. 1 строка после внешнего чата)*, `next_review_at`, `updated_at`)
 - `case_attempts` (`id`, `user_id`, `unit_id`, `selected_option`, `selected_reason`, `is_correct`, `created_at`)
 - `field_logs` (`id`, `user_id`, `module_id`, `context_tag`, `action_note`, `real_outcome`, `created_at`)
 
 ---
 
 ## 4. Формат контента в Git (`/content/modules/<module_slug>/`)
-Каждый юнит хранится в JSON/Markdown и валидируется при сборке:
-- `id`, `module_id`, `order`, `title`
-- `mechanic`: `worked_example | two_tap_case | logic_drill | field_mission`
+Каждый файл в `/content/` — это либо **тема-юнит (`topic`)**, либо **полевая миссия блока (`field_mission`, 1 на блок)**, валидируемые через Zod при сборке:
+- `id`, `module_id`, `block_id`, `order`, `title`
+- `kind`: `topic | field_mission`
 - `device_fit`: `mobile_quick | desktop_deep | both`
 - `layer`: `core` (вечный фундамент) | `ephemeral` (обновляемый слой)
 - `cross_refs`: массив `unit_id` из других модулей (для графа связей)
-- `content`: теория/кейс + `gold_example` (реальный рыночный исход + первоисточник)
-- `ai_chat_packet`: готовый шаблон контекста и ролевой инструкции для копирования во внешний ИИ-чат.
+- `steps` *(для `kind: topic`)*:
+  - `worked_example`: разбор мышления эксперта + `gold_example` (реальный рыночный исход + первоисточник);
+  - `two_tap_case`: вариант решения + выбор аргумента/риска (или `logic_drill` для задач с цифрами);
+  - `retrieval_card`: 1-минутный микро-сценарий для повторения;
+  - `chat_role`: `AI Tutor | AI Coach | AI Simulator | AI Student` (сам **Пакет для ИИ-чата** собирается программно из единого шаблона и полей `worked_example` + `gold_example`, без дублирования текста).

@@ -18,8 +18,8 @@ Clean modern architectural mind-map infographic on a dark slate-navy background 
 Title at top: "SKILL OS — 2026–2031 LEARNING ARCHITECTURE".
 
 5 connected horizontal-to-vertical modules arranged in a clear logical flow:
-1. Card 1 (Foundation, blue accent): "M1: CRITICAL THINKING & UNIT ECONOMICS" with small clean icons (magnifying glass, chart).
-2. Card 2 (Pilot Core, bright amber/gold highlight border): "M2: STRATEGY, MARKETING & CHOICE PSYCHOLOGY (PILOT)" with small icons (chess piece, target, brain).
+1. Card 1 (Pilot Core, bright amber/gold highlight border): "M1: STRATEGY, MARKETING & CHOICE PSYCHOLOGY (PILOT)" with small icons (chess piece, target, brain).
+2. Card 2 (Foundation, blue accent): "M2: CRITICAL THINKING & UNIT ECONOMICS" with small clean icons (magnifying glass, chart).
 3. Card 3 (purple accent): "M3: PRODUCT TASTE & BUSINESS MOATS" with small icons (diamond, layers).
 4. Card 4 (teal accent): "M4: AI ARCHITECTURE & ORCHESTRATION" with small icons (nodes, workflow).
 5. Card 5 (coral accent): "M5: NEGOTIATION, SALES & TRUST" with small icons (handshake, shield).
@@ -41,10 +41,10 @@ Editorial high-craft visual curriculum map on a clean off-white warm paper backg
 Top header: "MODULE 1: STRATEGY, MARKETING & PSYCHOLOGY OF CHOICE".
 
 4 distinct vertical columns connected left-to-right by clean directional arrows:
-Column 1 (Deep Navy header): "A. STRATEGY & DIAGNOSIS" — 4 clean mini-cards inside: "1. Strategy Kernel (Rumelt)", "2. Choice & Sacrifice", "3. Market Research", "4. Behavioral Segmentation".
-Column 2 (Royal Blue header): "B. GROWTH & MARKETING" — 5 clean mini-cards inside: "5. Positioning 3Cs (Ritson)", "6. Mental & Physical Availability (Sharp)", "7. Distinctiveness", "8. 4Ps & Pricing", "9. Agentic Commerce".
-Column 3 (Warm Terracotta header): "C. PSYCHOLOGY OF CHOICE" — 5 clean mini-cards inside: "10. System 1 & 2 (Kahneman)", "11. Heuristics", "12. Loss Aversion (Thaler)", "13. Choice Architecture", "14. Alchemy & Influence (Sutherland / Cialdini)".
-Column 4 (Emerald Green header): "D. INTEGRATION" — 2 larger highlight cards: "15. Full Brand Teardown", "16. Real-World Field Mission + AI Chat Packet".
+Column 1 (Deep Navy header): "A. STRATEGY & DIAGNOSIS" — 4 clean mini-cards inside: "1. Strategy Kernel (Rumelt)", "2. Choice & Industry Structure", "3. Market Research", "4. Behavioral Segmentation".
+Column 2 (Royal Blue header): "B. GROWTH & MEASUREMENT" — 6 clean mini-cards inside: "5. Positioning 3Cs & GTM", "6. Ehrenberg-Bass (Sharp)", "7. Distinctiveness", "8. 4Ps & 60/40", "9. Attribution & MMM", "10. Agentic Commerce".
+Column 3 (Warm Terracotta header): "C. PRICING & CHOICE" — 5 clean mini-cards inside: "11. Biases & System 1/2", "12. Loss Aversion (Thaler)", "13. WTP & Elasticity", "14. Choice Architecture", "15. Alchemy & Influence".
+Column 4 (Emerald Green header): "D. INTEGRATION" — 1 large highlight card: "16. Full Brand Teardown + Field Missions".
 
 Minimalist geometric icons, zero visual noise, sharp legible sans-serif labels, high contrast, modern educational poster style.
 ```
