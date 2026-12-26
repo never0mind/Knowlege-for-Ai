@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/components/header.tsx","./src/hooks/usetheme.ts","./src/pages/designproofpage.tsx","./src/styles/fonts.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/header.tsx","./src/content/loader.ts","./src/engine/p1-models.ts","./src/engine/safe-expr.ts","./src/engine/__tests__/p1-models.test.ts","./src/hooks/usetheme.ts","./src/pages/designproofpage.tsx","./src/schemas/content.ts","./src/schemas/progress.ts","./src/styles/fonts.ts"],"version":"5.9.3"}

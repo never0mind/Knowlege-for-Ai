@@ -9,9 +9,9 @@
 ---
 
 ## Статус разработки (Агент-Разработчик)
-- **Скелет Vite + React + TS + PWA:** не начат (ожидает Этап 1).
-- **`src/schemas/content.ts` (Zod-контракт):** не создан (будет создан на Этапе 2; демо-юниты размещаются в `content/demo/`).
-- **Следующий шаг:** уточнить имя GitHub-репозитория для `base: '/<repo>/'`, поднять каркас с `@fontsource` и `Warm Paper` / `Warm Ink` на GitHub Pages и проверить доступность с iPhone в РФ (`D1`, `D2`).
+- **Этап 1 (Скелет + дизайн-система + CI):** выполнен. Поднят Vite + React + TS + Tailwind v4, `Warm Paper` / `Warm Ink` токены из `DESIGN.md`, строгий CSP (`default-src 'self'`, без `unsafe-eval`), точечный `@fontsource` (`cyrillic` + `latin`: `~196 КБ` все `.woff2`, закрыт `D3`), витрина с проверкой `api.github.com` (`D1`, `D2`) и `.github/workflows/deploy.yml` (`D8`). Референсные `.jpeg` перенесены и сжаты в `docs/assets/` (`D7`).
+- **Этап 2 (`src/schemas/content.ts` + валидатор + демо):** выполнен. Созданы `src/schemas/content.ts` (по `SPEC.md` и `CR-01..CR-06`), `src/schemas/progress.ts`, гибридный безопасный движок `P1` без `eval` (`src/engine/safe-expr.ts` + `src/engine/p1-models.ts`, 6 моделей + `custom_formula`), скрипт `scripts/validate-content.ts` (встроен в `npm run build`, закрывает `D9`), загрузчик `src/content/loader.ts` и 2 полных демо-юнита в `content/demo/` (`m0-01-gross-margin-demo.json`, `m1-a-01-strategy-core-demo.json`).
+- **Следующий шаг:** Агент-Контента может писать боевые `.json`-юниты в `content/modules/` под `src/schemas/content.ts` и проверять их через `npm run validate:content` (или `npm run build`). Разработчик после одобрения Димы переходит к Этапу 3 (учебный движок, карта курса и UI виджетов `P1-P7` под `375px`).
 
 ## Статус контента (Агент-Контента)
 - **Программа М0 + М1:** утверждена (`docs/MODULE_1_STRATEGY_MARKETING_PSYCH.md`), состав М0 зафиксирован на 6 микро-юнитах + 5-минутном тесте-пропуске.
@@ -22,30 +22,30 @@
 ## Контрактные запросы (Контент ↔ Разработчик)
 *Сюда Агент-Контента пишет запросы на новые поля/модели в `src/schemas/content.ts`, а Разработчик отмечает статус (`[OPEN]` / `[DONE]`).*
 
-- **`CR-01 [OPEN]` — Реестр из 6 декларативных моделей `P1` (без `eval`, под CSP `D4`):**
+- **`CR-01 [DONE]` — Реестр из 6 декларативных моделей `P1` (без `eval`, под CSP `D4`):** (`src/schemas/content.ts`, `src/engine/p1-models.ts` + `custom_formula` на `src/engine/safe-expr.ts`)
   1. `gross_margin_unit` (М0.1): цена, скидка %, процент выкупа % -> валовая прибыль/ед., маржа %, итог за месяц.
   2. `cac_ltv_payback` (М0.2, Т5): CAC, средний чек, валовая маржа %, месячный отток % -> LTV, LTV/CAC, Payback (мес.), денежный поток на 12 мес.
   3. `cep_reach_duplication` (Т6): доля бюджета на широкий охват против повторных касаний лояльных -> пенетрация категории и прирост новых покупателей за 4 кв.
   4. `binet_brand_activation` (Т8): доля «Бренд vs Активация» (`0-100%`), горизонт (`12-24` мес.) -> две кривые (краткосрочный пик и базовый спрос с затуханием) + суммарная прибыль.
   5. `incrementality_iroas` (Т9): бюджет, Last-Click ROAS, доля каннибализации органики % -> реальный iROAS и чистая инкрементальная прибыль.
   6. `wtp_elasticity_tiers` (Т13): цена базового и про-тарифа, порог эластичности -> выручка, валовая прибыль, доля каннибализации старшего тарифа.
-- **`CR-02 [OPEN]` — Микро-формат М0 и привязка разбора к выбору из Этапа 1:**
+- **`CR-02 [DONE]` — Микро-формат М0 и привязка разбора к выбору из Этапа 1:** (`src/schemas/content.ts`: `format`, `theory_sections` `2..4`, `pre_challenge_feedback`)
   - `format?: 'micro' | 'standard'` (по умолчанию `'standard'`);
   - `theory_sections`: разрешить от `2` до `4` секций (`2` для микро-юнитов М0, `4` для тем М1);
   - `pre_challenge_feedback: Record<string, string>` в первой секции теории для явного разбора конкретного выбранного варианта из `pre_challenge`.
-- **`CR-03 [OPEN]` — Многослойные объяснения и закрытие вопросов внутри теории (требование владельца):**
+- **`CR-03 [DONE]` — Многослойные объяснения и закрытие вопросов внутри теории (требование владельца):** (`src/schemas/content.ts`: `alt_explanations`, `faq_checks`, `deep_dive`)
   - `alt_explanations?: { eli5?: string; tech_bi_lens?: string }` в секции теории (переключатель или спокойные вкладки «На пальцах / Через стек БИ» для понятий, формул и решений);
   - `faq_checks?: Array<{ question: string; answer: string }>` (блок «Возможные вопросы и возражения», закрывающий логические дыры на месте);
   - `deep_dive?: { title: string; body: string; source_ref: string }` (раскрывающийся углублённый разбор первоисточника).
-- **`CR-04 [OPEN]` — Расширенный банк кейсов и множественная практика (насмотренность):**
+- **`CR-04 [DONE]` — Расширенный банк кейсов и множественная практика (насмотренность):** (`src/schemas/content.ts`: `cases[]` `2..6`, `practices[]` `1..3`)
   - `cases[]` в секции кейсов: `2` основных кейса для `Analogical Encoding` + `2-3` дополнительных актуальных кейса/антикейса (РФ + мир) с полями `title`, `region`, `summary`, `mechanics`, `falsifiability`, `source_ref`;
   - `practices[]` в `active_practice`: массив от `1` до `3` разнотипных практик (`P1-P4`) в одной теме (плюс опциональный `completion_step`) для тренировки насмотренности.
-- **`CR-05 [OPEN]` — Декларативные контракты `P2`, `P3`, `P4` и пара `Far Transfer`:**
+- **`CR-05 [DONE]` — Декларативные контракты `P2`, `P3`, `P4` и пара `Far Transfer`:** (`src/schemas/content.ts`)
   - `P2` (*Contrastive Pair*): `item_a`, `item_b`, `question`, `options[]`, `correct_id`, `explanations`;
   - `P3` (*Bug Hunt*): `document_title`, `context`, `segments[]` (`id`, `text`, `is_bug`, `bug_label?`, `explanation`), `target_bug_count`;
   - `P4` (*Two-Tap / Branching*): линейный массив `nodes[]` (`id`, `prompt`, `metrics_snapshot?`, `choices[] -> { id, label, next_node_id, feedback }`) + финальный `debrief`;
   - `far_transfer_case`: строго пара `{ primary, isomorphic_backup }` (шумовые цифры, `confidence: 1 | 2 | 3`, объяснение каждого варианта).
-- **`CR-06 [OPEN]` — Мягкая кросс-файловая валидация (`C9`/`D9`):**
+- **`CR-06 [DONE]` — Мягкая кросс-файловая валидация (`C9`/`D9`):** (`scripts/validate-content.ts`: строгая проверка `depends_on` / `mixed_topics` в наполненных модулях, `[WARN]` для пустых модулей и `related_units`)
   - `depends_on` валидируется строго внутри существующих модулей;
   - добавить `related_units?: string[]` для ссылок на ещё не созданные М2-М5 (без падения сборки).
 

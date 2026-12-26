@@ -1,1 +1,1 @@
-{"root":["./vite.config.ts"],"version":"5.9.3"}
+{"root":["./vite.config.ts","./scripts/validate-content.ts","./src/schemas/content.ts","./src/schemas/progress.ts","./src/engine/p1-models.ts","./src/engine/safe-expr.ts","./src/engine/__tests__/p1-models.test.ts"],"version":"5.9.3"}
