@@ -14,10 +14,9 @@
 - **Следующий шаг:** Агент-Контента может писать боевые `.json`-юниты в `content/modules/` под `src/schemas/content.ts` и проверять их через `npm run validate:content` (или `npm run build`). Разработчик после одобрения Димы переходит к Этапу 3 (учебный движок, карта курса и UI виджетов `P1-P7` под `375px`).
 
 ## Статус контента (Агент-Контента)
-- **Программа М0 + М1 и методика теории:** выверены и обновлены с опорой на мировой бенчмарк (Mark Ritson Mini MBA, HBS Online *Value Stick*, Reforge + Wharton). Устранены 7 логических швов программы в `docs/MODULE_1_STRATEGY_MARKETING_PSYCH.md`; зафиксирована **Концепция v2** (`docs/THEORY_CONCEPT.md` + `docs/PEDAGOGY_UX_SYSTEM.md` + `docs/COURSE_MAP.md`).
-- **Аудит коммитов Разработчика (`fef63a6`, `6990e57`):** `CR-01..CR-06` реализованы корректно в `src/schemas/content.ts` и `src/engine/p1-models.ts`; границы ролей соблюдены.
-- **Банк кейсов и матрица старта:** создан `docs/CASE_BANK.md` (`26` верифицированных компаний: `16` глобальных + `10` РФ/СНГ, с `evidence_tier`, *ex-ante* и `falsifiability`) и расписана матрица проектирования М0 (`m0-01`..`m0-06`) и Блока A (`m1-a-01`..`m1-a-04` + Экзамен A).
-- **Следующий шаг:** наполнять боевые `.json`-юниты М0 и Блока A в `content/modules/` с проверкой `npm run validate:content`, а Разработчику учесть обратно совместимую дельту `CR-07..CR-10` под Концепцию v2 перед Этапом 3 UI.
+- **Независимый аудит по всем 4 фронтам:** завершён (1. предметная математика `src/engine/p1-models.ts` и код схем; 2. фактчек и матрица `docs/CASE_BANK.md` из `30` кейсов; 3. сквозная связность `М0 -> М1 (14 Ядро + 2 Глубокий) -> М2..М5` и отчёт 2026-2031; 4. крайние случаи State Machine, адаптив `375px` и чистка `ru-native` / временных ссылок).
+- **Все программные и методические швы устранены:** разгружена `Т4` (продуктовые рвы вынесены в `М3`), убрана инверсия `Т10 <-> Т11`, разведены отрасли теории и `Far Transfer`, добавлены РФ-кейсы для Т8-Т11, правила двойной ошибки в Этапе 4, покомпонентного зачёта `m0_diagnostic` и межтемного `P6`.
+- **Следующий шаг:** передаём Разработчику полный пакет `CR-07..CR-12` (включая починку 4 формул в `p1-models.ts`, монотонный Gist-merge и CI-линтер `ru-native`), после чего сразу пишем боевые `.json`-юниты М0 и Блока A в `content/modules/`.
 
 ## Контрактные запросы (Контент ↔ Разработчик)
 *Сюда Агент-Контента пишет запросы на новые поля/модели в `src/schemas/content.ts`, а Разработчик отмечает статус (`[OPEN]` / `[DONE]`).*
@@ -48,23 +47,37 @@
 - **`CR-06 [DONE]` — Мягкая кросс-файловая валидация (`C9`/`D9`):** (`scripts/validate-content.ts`: строгая проверка `depends_on` / `mixed_topics` в наполненных модулях, `[WARN]` для пустых модулей и `related_units`)
   - `depends_on` валидируется строго внутри существующих модулей;
   - добавить `related_units?: string[]` для ссылок на ещё не созданные М2-М5 (без падения сборки).
-- **`CR-07 [OPEN]` — Макро-карта блока (`block_epitome`), `Zoom-out` и точка сохранения для iPhone (обратно совместимо):**
-  - поддержать опциональный тип/файл карты блока `{ block_id, problem_questions[], nodes[], edges[] }` для *Problem Map* без спойлеров до старта блока;
-  - в `TopicUnitSchema` (optional): `epitome_node_id?: string` и `zoom_out_synthesis?: string` (показывается строго после Этапа 4);
-  - в `UnitProgressSchema` (`src/schemas/progress.ts`, optional): `current_step?: 'pre_challenge' | 'theory' | 'practice' | 'far_transfer'` и `pre_challenge_choice_id?: string` (сохранение прогресса при делении урока на 2 сессии на iPhone).
-- **`CR-08 [OPEN]` — Апгрейд слоёв теории под Концепцию v2 (обратно совместимо):**
-  - в `AltExplanationsSchema`: добавить `concrete_anchor?: { text: string; analogy_limit?: string }` (лейбл в UI «Интуиция / Бытовая модель», `eli5` оставить optional);
-  - добавить активные `objection_checks?: Array<{ id: string; claim: string; options: ExplainedOption[] }>` в конце теории (вместо пассивного `faq_checks`, который остаётся optional);
-  - в `TopicUnitSchema.steps`: добавить `deep_dive?: DeepDiveSchema` на уровне темы (строго 1 свёрнутый блок в конце Этапа 2).
-- **`CR-09 [OPEN]` — Таксономия кейсов (Variation Theory) и поля практики 4C/ID (обратно совместимо):**
-  - в `CaseCardSchema` (optional): `role?: 'canonical' | 'transfer_pair' | 'anti_case' | 'edge_case'` и `evidence_tier?: 1 | 2 | 3` (UI: `2` кейса с `is_primary: true` рядом в паре, остальные в свёрнутую полку «Ещё кейсы»);
+- **`CR-07 [OPEN]` - Макро-карта блока, крайние случаи State Machine, гранулярный `m0_diagnostic` и монотонный Gist-merge:**
+  - *Карта блока:* optional `block_epitome` (`{ block_id, problem_questions[], nodes[], edges[] }`; на `375px` рендерить списком из 4 вопросов без SVG-графов) + `epitome_node_id?: string` и `zoom_out_synthesis?: string` в `TopicUnitSchema` (после Этапа 4).
+  - *`src/schemas/progress.ts` и State Machine:*
+    1. В `CaseAttemptSchema.widget_type` добавить `'pre_challenge'` и `'far_transfer'`.
+    2. В `UnitProgressSchema` добавить optional: `current_step`, `step_subindex?: number`, `pre_challenge_choice_id?: string`, `pre_challenge_confidence?: 1 | 2 | 3`, `needs_far_transfer_retry?: boolean`.
+    3. **Двойная ошибка в `Far Transfer` (`primary` + `isomorphic_backup`):** переводить тему в `completed` с `needs_far_transfer_retry: true` и `next_review_at: +1 день` (без вечного тупика и без мгновенного перебора тех же 3 ответов; статус `mastered` заблокирован до закрытия долга на повторении).
+    4. **Покомпонентный зачёт `m0_diagnostic`:** засчитывать `m0-01..m0-06` индивидуально по `question.topic_id` (верный ответ + `confidence >= 2` -> `completed`, ошибки или `confidence === 1` остаются `not_started` для точечного добора).
+    5. **Честный `Interleaved Block Exam` (`P6`):** добавить optional `noise_data` в `ExamQuestionSchema`, скрывать `topic_id` и перемешивать вопросы в UI, а в `mastered` переводить только те `topic_id`, где не было ошибки на экзамене.
+    6. **Монотонный Merge в Gist Sync:** сливать `user_progress` через `maxRank(status)` и `Math.max(review_stage)`, чтобы оффлайн-телефон не затирал `completed/mastered` обратно в `in_progress`.
+- **`CR-08 [OPEN]` - Апгрейд слоёв теории под Концепцию v2 и мобильную плотность `375px`:**
+  - в `AltExplanationsSchema`: добавить `concrete_anchor?: { text: string; analogy_limit?: string }` (на `375px` рендерить компактными кнопками-пилюлями `[Интуиция]` `[Линза БИ]`, раскрывающими одну карточку по тапу; `eli5` оставить optional для демо);
+  - добавить активные `objection_checks?: Array<{ id: string; claim: string; options: ExplainedOption[] }>` в финальном шаге Этапа 2 (`faq_checks` оставить optional);
+  - в `TopicUnitSchema.steps`: добавить `deep_dive?: DeepDiveSchema` на уровне темы (1 свёрнутый блок в конце Этапа 2);
+  - для боевых юнитов `content/modules/` проверять обязательность `pre_challenge_feedback` в `theory_sections[0]`.
+- **`CR-09 [OPEN]` - Таксономия кейсов (`375px` вкладки), адаптив таблиц и поля практики 4C/ID:**
+  - в `CaseCardSchema` (optional): `role?: 'canonical' | 'transfer_pair' | 'anti_case' | 'edge_case'` и `evidence_tier?: 1 | 2 | 3`. На `375px` `2` основных кейса (`is_primary: true`) показывать через вкладки `Кейс 1 | Кейс 2` с `structural_question` сразу под ними, остальные - в свёрнутой полке «Ещё кейсы»; таблицы с текстовыми ячейками длиннее 25-30 символов на `< 640px` рендерить вертикальными карточками `ключ: значение`;
   - в виджетах `P1-P4` (optional): `optional?: boolean` (доп. практика не блокирует `completed`) и `just_in_time_hint?: string` (свёрнутая памятка в Этапе 3, скрыта в Этапе 4).
-- **`CR-10 [OPEN]` — Массив карточек повторения `retrieval_cards[]` (`1-3` шт. на `3 -> 10 -> 30` дней):**
+- **`CR-10 [OPEN]` - Массив карточек повторения `retrieval_cards[]` (`1-3` шт. на `3 -> 10 -> 30` дней):**
   - в `TopicUnitSchema.steps`: добавить optional `retrieval_cards?: RetrievalCard[]` (`min(1).max(3)`), сохранив `retrieval_card` для совместимости с демо-юнитами.
+- **`CR-11 [OPEN]` - Починка 4 предметных математических ошибок в `src/engine/p1-models.ts`:**
+  1. `binet_brand_activation`: убрать чистую линейность по `brandRatio` и `activationRatio` (сейчас оптимум `60/40` невозможен - максимум прибыли всегда при `0%` бренда!). Ввести убывающую отдачу (`brandRatio ** 0.65`, `activationRatio ** 0.55`) и мультипликативную синергию `baseDemand` с активацией, чтобы на горизонте `18-24` мес. максимум прибыли лежал в зоне `~55-65%` бренда, а на `3-6` мес. выигрывала активация.
+  2. `wtp_elasticity_tiers`: убрать жёсткий пол `Math.max(0.08, ...)` у `proShare` и независимость спроса от `pro_price` (сейчас задирание `pro_price` до бесконечности линейно растит прибыль!). Ввести эластичное затухание спроса Pro-сегмента выше эталонного `pro_wtp` и параметр `fence_strength` (утечка в базовый тариф при слабом разграничении), чтобы прибыль имела реальный колоколообразный максимум.
+  3. `cac_ltv_payback`: считать `payback_months` по когортному кумулятивному потоку с учётом `monthly_churn_pct` (сейчас `cac / monthlyContribution` игнорирует отток и показывает окупаемость даже при `LTV < CAC`!). При `LTV <= CAC` возвращать `value: 999, formatted: 'Не окупается'`.
+  4. `cep_reach_duplication`: ввести вогнутость убывающей отдачи (`Math.sqrt`) вместо линейного угла `100%` и задействовать либо удалить мёртвый массив `qPointsNewBuyers`.
+- **`CR-12 [OPEN]` - Автоматический CI-линтер `ru-native` в `scripts/validate-content.ts`:**
+  - для всех файлов в `content/modules/**/*.json` валидировать строковые поля на отсутствие запрещённых тире (`—`, `–`), временных URL `vertexaisearch.cloud.google.com` и стоп-штампов (`в современном мире`, `стоит отметить`, `давайте разберёмся`, `ключ к успеху`).
 
 ---
 
 ## Журнал ключевых решений (Decision Log)
+- **2026-12-26 - Независимый 4-фронтовый аудит, математические правки `CR-11` и CI-линтер `CR-12`:** проверены математика `p1-models.ts` (найдены и описаны в `CR-11` 4 формульных бага), крайние случаи State Machine и монотонный Gist-merge (`CR-07`), адаптив `375px` (`CR-08..CR-09`), баланс М1 (`14` Ядро + `2` Глубокий, разгрузка `Т4` с выносом продуктовых рвов в `М3`) и банк из `30` кейсов без отраслевых пересечений с `Far Transfer`.
 - **2026-12-26 - Концепция v2 теории, аудит швов М1, 26-кейсовый `CASE_BANK.md` и дельта `CR-07..CR-10`:** после независимого ревью 2 субагентов и сверки с Mark Ritson Mini MBA, HBS Online (*Value Stick*) и Reforge/Wharton устранены 7 швов в `MODULE_1` (Блок A перестроен в `Diagnosis -> Strategy`, базовая инкрементальность `Т9` переведена в Ядро, синтез Sharp vs Ritson уточнён по 3 осям), зафиксирована `docs/THEORY_CONCEPT.md`, собран банк `docs/CASE_BANK.md` и добавлены обратно совместимые запросы `CR-07..CR-10` для Разработчика.
 - **2026-12-26 - Аудит `C1-C3`, `C6`, `C8`, стандарт глубины контента и пакет `CR-01..CR-06`:** по итогам проверки эталона (`m0-01` + `m1-a-01`) зафиксирован многослойный формат теории (`eli5` + `tech_bi_lens`, `faq_checks`, `deep_dive`), расширенный банк реальных кейсов (`3-5` кейсов РФ + мир на тему) и множественная практика (`practices[]`). Контрактные запросы `CR-01..CR-06` (включая 6 формульных моделей `P1` под CSP) переданы Разработчику.
 - **2026-12-26 — Handoff-пакет и разделение двух агентов:** созданы `CONTENT_RESEARCH_AGENT_CONTEXT.md`, `DEV_AGENT_CONTEXT.md`, `STARTER_PROMPTS.md` с реестрами допущений `C1–C9` и `D1–D9`. Пройден аудит стыковки: выделена папка `content/demo/` для 2 демо-юнитов, зафиксировано разделение секций в `STATE.md` и правило эволюции `src/schemas/content.ts` (владелец — Разработчик).

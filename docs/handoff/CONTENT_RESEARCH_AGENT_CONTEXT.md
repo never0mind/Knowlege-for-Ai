@@ -49,8 +49,8 @@
    - *Этап 5 (Отложенно):* повторения `3 → 10 → 30 дн.` (квота `4–5` карточек/день, без красных долгов) + **Смешанный экзамен блока** (*Interleaving*).
 3. **Состав М1 («золотая середина»):**
    - Пререквизит М0 (6 понятий, 25–30 мин, + 5-мин тест-пропуск для ВШЭ): маржа vs выручка, CAC/LTV/Payback, opportunity cost, base rate и выборка, контрольная группа и корреляция ≠ причинность, факт vs гипотеза.
-   - 16 тем М1 (12 Ядра + 4 Глубокого слоя) по канону Rumelt, Lafley & Martin (*Playing to Win*), Helmer (*7 Powers*), Ritson (*Mini MBA*), Sharp & Romaniuk (*Ehrenberg-Bass / CEPs*), Binet & Field (60/40), Ramanujam (*Monetizing Innovation / WTP*), MMM/Holdout, Agentic Commerce, Kahneman, Thaler, Cialdini, Sutherland.
-   - Вшиты DMU («Плательщик ≠ Пользователь» в Т4) и «Дырявое ведро» (Retention→GTM в Т5); разрешён спор Sharp vs Ritson/Rumelt через тип категории и масштаб.
+   - 16 тем М1 (14 Ядра + 2 Глубокого слоя: Т10 и Т15) по канону Rumelt, Lafley & Martin (*Playing to Win*), Oberholzer-Gee (*Value Stick*), Helmer (*7 Powers*), Ritson (*Mini MBA*), Sharp & Romaniuk (*Ehrenberg-Bass / CEPs*), Binet & Field (60/40), Ramanujam (*Monetizing Innovation / WTP*), Blake-Nosko-Tadelis (Holdout/iROAS), Agentic Commerce, Kahneman, Thaler, DellaVigna & Linos, Cialdini, Sutherland.
+   - Вшиты DMU («Плательщик ≠ Пользователь» в Т3), «Дырявое ведро» и `0 -> 1 beachhead` (в Т5), *Value Metric & Price Fencing* (в Т13); разрешён спор Sharp против Ritson/Rumelt по 3 осям (бюджет, уровень системы, тип категории).
 
 ### От чего ОТКАЗАЛИСЬ (и почему)
 1. **От формата «просто как Duolingo» (тесты по абзацу сверху):** в нечётких бизнес-доменах создаёт иллюзию беглости и не даёт переноса.
