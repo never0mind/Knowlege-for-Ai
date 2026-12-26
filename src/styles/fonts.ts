@@ -1,9 +1,18 @@
 import '@fontsource/literata/cyrillic-400.css';
+import '@fontsource/literata/cyrillic-400-italic.css';
 import '@fontsource/literata/cyrillic-600.css';
 import '@fontsource/literata/cyrillic-700.css';
 import '@fontsource/literata/latin-400.css';
+import '@fontsource/literata/latin-400-italic.css';
 import '@fontsource/literata/latin-600.css';
 import '@fontsource/literata/latin-700.css';
+
+import '@fontsource/source-serif-4/cyrillic-400.css';
+import '@fontsource/source-serif-4/cyrillic-400-italic.css';
+import '@fontsource/source-serif-4/cyrillic-600.css';
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-400-italic.css';
+import '@fontsource/source-serif-4/latin-600.css';
 
 import '@fontsource/golos-text/cyrillic-400.css';
 import '@fontsource/golos-text/cyrillic-500.css';

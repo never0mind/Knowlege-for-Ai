@@ -46,7 +46,7 @@
 
 ## 3. Типографика (100% кириллица, self-hosted)
 Шрифты подключаются **локально через `@fontsource`** (работают оффлайн в метро и соблюдают строгий CSP `font-src 'self'`):
-- **Заголовки и тезисы (`--font-serif`):** `'Literata', Georgia, serif` (`font-optical-sizing: auto`, трекинг `-0.02em` на `H1/H2`).
+- **Заголовки и тезисы (`--font-serif`):** `'Source Serif 4'` (по умолчанию, ближайший кириллический аналог *Ivar* со Stripe Press, веса `400`, `400-italic`, `600`) или `'Literata'` (переключатель в шапке для A/B сравнения на живом экране), `Georgia, serif` (`font-optical-sizing: auto`, трекинг `-0.02em` на `H1/H2`).
 - **Основной текст и UI (`--font-sans`):** `'Golos Text', system-ui, sans-serif` (строка `62–68ch`, `line-height: 1.65`, `font-size >= 16px` в полях ввода на iOS против авто-зума).
 - **Цифры, формулы, метрики (`--font-mono`):** `'IBM Plex Mono', monospace` (`font-variant-numeric: tabular-nums`).
 

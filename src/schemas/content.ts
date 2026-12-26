@@ -88,6 +88,8 @@ export const P1SliderWidgetSchema = z
     sliders: z.array(P1SliderParamSchema).min(1).max(5),
     constants: z.record(z.string(), z.number().finite()).optional(),
     custom_formula: P1CustomFormulaSchema.optional(),
+    optional: z.boolean().optional(),
+    just_in_time_hint: z.string().min(1).optional(),
     goal: P1GoalSchema,
   })
   .superRefine((w, ctx) => {
@@ -149,6 +151,8 @@ export const P2ContrastiveWidgetSchema = z
     correct_id: z.string().min(1),
     explanations: z.record(z.string(), z.string().min(1)),
     key_difference: z.string().min(1).optional(),
+    optional: z.boolean().optional(),
+    just_in_time_hint: z.string().min(1).optional(),
   })
   .superRefine((w, ctx) => {
     const optionIds = new Set(w.options.map((o) => o.id));
@@ -187,6 +191,8 @@ export const P3BugHuntWidgetSchema = z
     context: z.string().min(1),
     segments: z.array(P3BugHuntSegmentSchema).min(3),
     target_bug_count: z.number().int().positive(),
+    optional: z.boolean().optional(),
+    just_in_time_hint: z.string().min(1).optional(),
   })
   .superRefine((w, ctx) => {
     const actualBugs = w.segments.filter((s) => s.is_bug).length;
@@ -229,6 +235,8 @@ export const P4BranchingWidgetSchema = z
     context: z.string().optional(),
     nodes: z.array(P4NodeSchema).min(1),
     debrief: z.string().min(1),
+    optional: z.boolean().optional(),
+    just_in_time_hint: z.string().min(1).optional(),
   })
   .superRefine((w, ctx) => {
     const nodeIds = new Set(w.nodes.map((n) => n.id));
@@ -287,8 +295,14 @@ function validateSingleCorrectOption(
   }
 }
 
+export const ConcreteAnchorSchema = z.object({
+  text: z.string().min(1),
+  analogy_limit: z.string().min(1).optional(),
+});
+
 export const AltExplanationsSchema = z.object({
   eli5: z.string().min(1).optional(),
+  concrete_anchor: ConcreteAnchorSchema.optional(),
   tech_bi_lens: z.string().min(1).optional(),
 });
 
@@ -296,6 +310,16 @@ export const FaqCheckSchema = z.object({
   question: z.string().min(1),
   answer: z.string().min(1),
 });
+
+export const ObjectionCheckSchema = z
+  .object({
+    id: z.string().min(1),
+    claim: z.string().min(1),
+    options: z.array(ExplainedOptionSchema).min(2).max(4),
+  })
+  .superRefine((obj, ctx) => {
+    validateSingleCorrectOption(obj.options, ctx, ['options']);
+  });
 
 export const DeepDiveSchema = z.object({
   title: z.string().min(1),
@@ -307,12 +331,37 @@ export const CaseCardSchema = z.object({
   id: z.string().min(1).optional(),
   title: z.string().min(1),
   region: z.string().min(1),
+  role: z.enum(['canonical', 'transfer_pair', 'anti_case', 'edge_case']).optional(),
+  evidence_tier: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
   is_primary: z.boolean().optional(),
   is_anti_case: z.boolean().optional(),
   summary: z.string().min(1),
   mechanics: z.string().min(1),
   falsifiability: z.string().min(1),
   source_ref: z.string().min(1),
+});
+
+export const BlockEpitomeSchema = z.object({
+  block_id: z.string().min(1),
+  problem_questions: z.array(z.string().min(1)).min(1),
+  nodes: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        title: z.string().min(1),
+        summary: z.string().optional(),
+      }),
+    )
+    .optional(),
+  edges: z
+    .array(
+      z.object({
+        from: z.string().min(1),
+        to: z.string().min(1),
+        label: z.string().optional(),
+      }),
+    )
+    .optional(),
 });
 
 export const TheoryAnchorSchema = z.discriminatedUnion('kind', [
@@ -364,6 +413,7 @@ export const TheorySectionSchema = z
     anchor: TheoryAnchorSchema.optional(),
     alt_explanations: AltExplanationsSchema.optional(),
     faq_checks: z.array(FaqCheckSchema).optional(),
+    objection_checks: z.array(ObjectionCheckSchema).optional(),
     deep_dive: DeepDiveSchema.optional(),
     cases: z.array(CaseCardSchema).min(2).max(6).optional(),
     structural_question: StructuralQuestionSchema.optional(),
@@ -483,15 +533,20 @@ const BaseUnitFields = {
   estimated_minutes: z.number().int().positive().optional(),
   optional_ai_chat_role: AiChatRoleSchema.optional(),
   chat_packet_prompt: z.string().optional(),
+  block_epitome: BlockEpitomeSchema.optional(),
 };
 
 export const TopicUnitSchema = z
   .object({
     ...BaseUnitFields,
     kind: z.literal('topic'),
+    epitome_node_id: z.string().min(1).optional(),
+    zoom_out_synthesis: z.string().min(1).optional(),
     steps: z.object({
       pre_challenge: PreChallengeSchema,
       theory_sections: z.array(TheorySectionSchema).min(2).max(4),
+      objection_checks: z.array(ObjectionCheckSchema).optional(),
+      deep_dive: DeepDiveSchema.optional(),
       active_practice: z.object({
         completion_step: CompletionStepSchema.optional(),
         practices: z.array(PracticeWidgetSchema).min(1).max(3),
@@ -501,10 +556,18 @@ export const TopicUnitSchema = z
         primary: FarTransferTaskSchema,
         isomorphic_backup: FarTransferTaskSchema,
       }),
-      retrieval_card: RetrievalCardSchema,
+      retrieval_card: RetrievalCardSchema.optional(),
+      retrieval_cards: z.array(RetrievalCardSchema).min(1).max(3).optional(),
     }),
   })
   .superRefine((unit, ctx) => {
+    if (!unit.steps.retrieval_card && (!unit.steps.retrieval_cards || unit.steps.retrieval_cards.length === 0)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Either retrieval_card or retrieval_cards[] (1..3) is required',
+        path: ['steps', 'retrieval_cards'],
+      });
+    }
     const firstSection = unit.steps.theory_sections[0];
     if (firstSection?.pre_challenge_feedback) {
       for (const opt of unit.steps.pre_challenge.options) {
@@ -525,6 +588,14 @@ export const ExamQuestionSchema = z
     topic_id: z.string().min(1),
     industry: z.string().min(1),
     scenario: z.string().min(1),
+    noise_data: z
+      .array(
+        z.object({
+          label: z.string().min(1),
+          value: z.string().min(1),
+        }),
+      )
+      .optional(),
     question: z.string().min(1),
     options: z.array(ExplainedOptionSchema).min(2).max(4),
   })

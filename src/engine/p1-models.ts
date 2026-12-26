@@ -76,8 +76,7 @@ function evaluateGrossMarginUnit(
     netPrice - cogs - commission - effectiveLogisticsPerBuyout;
   const grossMarginPct =
     netPrice > 0 ? (grossProfitPerUnit / netPrice) * 100 : 0;
-  const monthlyGrossProfit =
-    grossProfitPerUnit * monthlyOrders * buyoutRate;
+  const monthlyGrossProfit = grossProfitPerUnit * monthlyOrders * buyoutRate;
 
   const kpis: P1KpiOutput[] = [
     {
@@ -136,17 +135,32 @@ function evaluateCacLtvPayback(
   const lifetimeMonths = 1 / churnRate;
   const ltv = monthlyContribution * lifetimeMonths;
   const ltvCacRatio = cac > 0 ? ltv / cac : 0;
-  const paybackMonths =
-    monthlyContribution > 0 ? cac / monthlyContribution : 999;
 
+  // CR-11: cohort cumulative cashflow with churn survival; if LTV <= CAC or never breaks even in 60m -> 999 ("Не окупается")
   const points: P1SeriesPoint[] = [];
   let cumulative = -cac;
-  for (let m = 1; m <= 12; m += 1) {
+  let paybackMonths = 999;
+  let foundPayback = false;
+
+  for (let m = 1; m <= 60; m += 1) {
+    const prevCum = cumulative;
     const retentionFactor = (1 - churnRate) ** (m - 1);
     cumulative += monthlyContribution * retentionFactor;
-    points.push({ xLabel: `М${m}`, y: Math.round(cumulative) });
+
+    if (!foundPayback && prevCum < 0 && cumulative >= 0) {
+      const stepGain = cumulative - prevCum;
+      paybackMonths = stepGain > 0 ? m - 1 + -prevCum / stepGain : m;
+      foundPayback = true;
+    }
+
+    if (m <= 12) {
+      points.push({ xLabel: `М${m}`, y: Math.round(cumulative) });
+    }
   }
-  const cashflowM12 = points[points.length - 1]?.y ?? cumulative;
+
+  const cashflowM12 = points[points.length - 1]?.y ?? Math.round(cumulative);
+  const neverPaysBack = ltv <= cac || !foundPayback;
+  const finalPayback = neverPaysBack ? 999 : paybackMonths;
 
   const kpis: P1KpiOutput[] = [
     {
@@ -166,9 +180,11 @@ function evaluateCacLtvPayback(
     {
       key: 'payback_months',
       label: 'Окупаемость (Payback)',
-      value: paybackMonths,
-      formatted: formatNum(paybackMonths, 1, 'мес.'),
-      unit: 'мес.',
+      value: finalPayback,
+      formatted: neverPaysBack
+        ? 'Не окупается'
+        : formatNum(finalPayback, 1, 'мес.'),
+      unit: neverPaysBack ? undefined : 'мес.',
     },
     {
       key: 'cashflow_m12',
@@ -198,21 +214,26 @@ function evaluateCepReachDuplication(
   const basePenetration = vars.base_penetration_pct ?? 8;
   const categorySize = vars.category_size ?? 100000;
 
-  const reachShare = broadReachShare / 100;
+  const reachShare = Math.min(1, Math.max(0, broadReachShare / 100));
   const loyalShare = 1 - reachShare;
 
+  // CR-11: concave diminishing returns (Math.sqrt) + clean use of qPointsNewBuyers
   const qPointsPenetration: P1SeriesPoint[] = [];
   const qPointsNewBuyers: P1SeriesPoint[] = [];
   let penetration = basePenetration;
   let totalNewBuyers = 0;
 
   for (let q = 1; q <= 4; q += 1) {
-    // Diminishing returns on repeated touches vs wide CEP coverage
-    const quarterlyGain = (reachShare * 3.2 + loyalShare * 0.65) * (1 - penetration / 100);
+    const quarterlyGain =
+      (Math.sqrt(reachShare) * 3.4 + Math.sqrt(loyalShare) * 0.7) *
+      (1 - penetration / 100);
     penetration = Math.min(penetration + quarterlyGain, 95);
     const newBuyers = Math.round((quarterlyGain / 100) * categorySize);
     totalNewBuyers += newBuyers;
-    qPointsPenetration.push({ xLabel: `К${q}`, y: Number(penetration.toFixed(1)) });
+    qPointsPenetration.push({
+      xLabel: `К${q}`,
+      y: Number(penetration.toFixed(1)),
+    });
     qPointsNewBuyers.push({ xLabel: `К${q}`, y: newBuyers });
   }
 
@@ -235,7 +256,16 @@ function evaluateCepReachDuplication(
   return {
     kpis,
     series: [
-      { name: 'Пенетрация категории (%)', tone: 'primary', points: qPointsPenetration },
+      {
+        name: 'Пенетрация категории (%)',
+        tone: 'primary',
+        points: qPointsPenetration,
+      },
+      {
+        name: 'Прирост новых покупателей (чел./кв.)',
+        tone: 'info',
+        points: qPointsNewBuyers,
+      },
     ],
   };
 }
@@ -244,11 +274,16 @@ function evaluateBinetBrandActivation(
   vars: Record<string, number>,
 ): Omit<P1EvaluationResult, 'goalMet'> {
   const brandSharePct = vars.brand_share_pct ?? 50;
-  const horizonMonths = Math.round(vars.horizon_months ?? 18);
+  const horizonMonths = Math.max(1, Math.round(vars.horizon_months ?? 18));
   const monthlyBudget = vars.monthly_budget ?? 1000;
 
-  const brandRatio = brandSharePct / 100;
+  const brandRatio = Math.min(1, Math.max(0, brandSharePct / 100));
   const activationRatio = 1 - brandRatio;
+
+  // CR-11: concave diminishing returns + multiplicative synergy between baseDemand & activation
+  // So at 18-24m profit peaks around ~55-65% brand, while at 3-6m short-term activation wins
+  const brandEff = brandRatio ** 0.65;
+  const actEff = activationRatio ** 0.55;
 
   const brandPoints: P1SeriesPoint[] = [];
   const totalPoints: P1SeriesPoint[] = [];
@@ -258,10 +293,14 @@ function evaluateBinetBrandActivation(
   let shortTermPeak = 0;
 
   for (let m = 1; m <= horizonMonths; m += 1) {
-    // Brand compounds slowly with low decay; activation gives immediate spike that decays fast
-    baseDemand = baseDemand * 0.985 + brandRatio * (monthlyBudget * 0.018);
-    const activationLift = activationRatio * (monthlyBudget * 0.055) * (1 - Math.exp(-m / 2));
-    const monthlyProfit = baseDemand + activationLift - monthlyBudget * 0.04;
+    baseDemand = baseDemand * 0.94 + brandEff * (monthlyBudget * 0.010);
+    const synergyMultiplier = 1 + Math.max(0, baseDemand - 100) / 140;
+    const activationLift =
+      actEff *
+      (monthlyBudget * 0.095) *
+      synergyMultiplier *
+      (1 - Math.exp(-m / 1.5));
+    const monthlyProfit = baseDemand + activationLift - monthlyBudget * 0.06;
     totalProfit += monthlyProfit;
     if (m <= 3 && monthlyProfit > shortTermPeak) {
       shortTermPeak = monthlyProfit;
@@ -356,65 +395,133 @@ function evaluateIncrementalityIroas(
   };
 }
 
+function calcWtpTierMetrics(params: {
+  basePrice: number;
+  proPrice: number;
+  elasticity: number;
+  fenceStrength: number;
+  marketSize: number;
+  unitCost: number;
+  baseWtp: number;
+  proWtp: number;
+}) {
+  const {
+    basePrice,
+    proPrice,
+    elasticity,
+    fenceStrength,
+    marketSize,
+    unitCost,
+    baseWtp,
+    proWtp,
+  } = params;
+
+  const baseSegment = marketSize * 0.6;
+  const proSegment = marketSize * 0.4;
+
+  // CR-11: no artificial floor; elastic exponential demand decay above WTP
+  const baseWillingness = Math.exp(
+    -elasticity * Math.max(0, (basePrice - baseWtp) / Math.max(baseWtp, 1)) * 1.2,
+  );
+  const proWillingness = Math.exp(
+    -elasticity * Math.max(0, (proPrice - proWtp) / Math.max(proWtp, 1)) * 1.5,
+  );
+
+  // Price fencing leakage from Pro to Base when proPrice > basePrice
+  const gapRatio =
+    proPrice > basePrice
+      ? Math.max(0, (proPrice - basePrice) / Math.max(proPrice, 1))
+      : 0;
+  const clampedFence = Math.min(1, Math.max(0, fenceStrength));
+  const leakage = Math.min(0.85, Math.max(0, (1 - clampedFence) * gapRatio * 0.95));
+
+  const potentialPro = proSegment * proWillingness;
+  const cannibalized =
+    basePrice <= proWtp && proPrice > basePrice
+      ? Math.round(potentialPro * leakage)
+      : 0;
+  const proBuyers = Math.max(0, Math.round(potentialPro) - cannibalized);
+  const baseBuyers = Math.round(baseSegment * baseWillingness) + cannibalized;
+
+  const cannibalizationPct =
+    potentialPro > 0 ? (cannibalized / potentialPro) * 100 : 0;
+  const totalRevenue = baseBuyers * basePrice + proBuyers * proPrice;
+  const grossProfit = totalRevenue - (baseBuyers + proBuyers) * unitCost;
+
+  return {
+    totalRevenue,
+    grossProfit,
+    cannibalizationPct,
+  };
+}
+
 function evaluateWtpElasticityTiers(
   vars: Record<string, number>,
 ): Omit<P1EvaluationResult, 'goalMet'> {
   const basePrice = vars.base_price ?? 990;
   const proPrice = vars.pro_price ?? 2490;
   const elasticity = vars.elasticity ?? 1.4;
+  const fenceStrength = vars.fence_strength ?? 0.6;
   const marketSize = vars.market_size ?? 2000;
   const unitCost = vars.unit_cost ?? 300;
+  const baseWtp = vars.base_wtp ?? 1100;
+  const proWtp = vars.pro_wtp ?? 2600;
 
-  const refPrice = 1000;
-  const baseDemandFactor = Math.max(0.1, (refPrice / Math.max(basePrice, 100)) ** elasticity);
-  const priceGapRatio = Math.max(0.1, (proPrice - basePrice) / Math.max(proPrice, 100));
-
-  const totalBuyers = Math.min(marketSize, Math.round(marketSize * 0.45 * baseDemandFactor));
-  const proShare = Math.min(0.75, Math.max(0.08, 0.45 - priceGapRatio * 0.35));
-  const proBuyers = Math.round(totalBuyers * proShare);
-  const baseBuyers = totalBuyers - proBuyers;
-
-  const cannibalizationPct = (1 - priceGapRatio) * 45;
-  const totalRevenue = baseBuyers * basePrice + proBuyers * proPrice;
-  const grossProfit = totalRevenue - totalBuyers * unitCost;
+  const current = calcWtpTierMetrics({
+    basePrice,
+    proPrice,
+    elasticity,
+    fenceStrength,
+    marketSize,
+    unitCost,
+    baseWtp,
+    proWtp,
+  });
 
   const kpis: P1KpiOutput[] = [
     {
       key: 'total_revenue',
       label: 'Выручка',
-      value: totalRevenue,
-      formatted: formatNum(totalRevenue, 0, '₽'),
+      value: current.totalRevenue,
+      formatted: formatNum(current.totalRevenue, 0, '₽'),
       unit: '₽',
     },
     {
       key: 'gross_profit',
       label: 'Валовая прибыль',
-      value: grossProfit,
-      formatted: formatNum(grossProfit, 0, '₽'),
+      value: current.grossProfit,
+      formatted: formatNum(current.grossProfit, 0, '₽'),
       unit: '₽',
     },
     {
       key: 'cannibalization_pct',
       label: 'Каннибализация тарифа',
-      value: cannibalizationPct,
-      formatted: formatNum(cannibalizationPct, 1, '%'),
+      value: current.cannibalizationPct,
+      formatted: formatNum(current.cannibalizationPct, 1, '%'),
       unit: '%',
     },
   ];
 
-  const multipliers = [0.7, 0.85, 1.0, 1.15, 1.3];
+  const multipliers = [0.6, 0.85, 1.0, 1.3, 1.8];
   const points: P1SeriesPoint[] = multipliers.map((mult) => {
     const p = Math.round(proPrice * mult);
-    const gap = Math.max(0.1, (p - basePrice) / Math.max(p, 100));
-    const share = Math.min(0.75, Math.max(0.08, 0.45 - gap * 0.35));
-    const rev = Math.round(totalBuyers * ((1 - share) * basePrice + share * p));
-    return { xLabel: `${p}₽`, y: rev };
+    const res = calcWtpTierMetrics({
+      basePrice,
+      proPrice: p,
+      elasticity,
+      fenceStrength,
+      marketSize,
+      unitCost,
+      baseWtp,
+      proWtp,
+    });
+    return { xLabel: `${p}₽`, y: Math.round(res.grossProfit) };
   });
 
   return {
     kpis,
     series: [
-      { name: 'Выручка при изменении Pro-цены', tone: 'success', points },
+      { name: 'Валовая прибыль при изменении Pro-цены', tone: 'success', points },
     ],
   };
 }

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ContentUnitSchema, type ContentUnit } from '../src/schemas/content';
+import { lintModuleContent } from '../src/schemas/contentLint';
 import { evaluateP1Model } from '../src/engine/p1-models';
 
 const ROOT_DIR = process.cwd();
@@ -65,6 +66,14 @@ function validateGroup(
     seenIds.set(unit.id, relPath);
 
     if (unit.kind === 'topic') {
+      if (groupName === 'modules') {
+        const firstSection = unit.steps.theory_sections[0];
+        if (!firstSection?.pre_challenge_feedback) {
+          errors.push(
+            `[${groupName}] ${relPath}: CR-08 requires pre_challenge_feedback in theory_sections[0] for production units`,
+          );
+        }
+      }
       for (const widget of unit.steps.active_practice.practices) {
         if (widget.type === 'P1') {
           try {
@@ -80,6 +89,13 @@ function validateGroup(
             );
           }
         }
+      }
+    }
+
+    if (groupName === 'modules') {
+      const lintIssues = lintModuleContent(rawJson);
+      for (const issue of lintIssues) {
+        errors.push(`[${groupName}] ${relPath}: ${issue}`);
       }
     }
 

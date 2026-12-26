@@ -24,18 +24,40 @@ export const ConfidenceSchema = z.union([
   z.literal(3),
 ]);
 
+export const LessonStepKeySchema = z.enum([
+  'pre_challenge',
+  'theory',
+  'practice',
+  'far_transfer',
+  'summary',
+]);
+
 export const UnitProgressSchema = z.object({
   status: UnitStatusSchema,
   review_stage: ReviewStageSchema,
   chat_insight: z.string().optional(),
   next_review_at: z.string().nullable(),
   updated_at: z.string(),
+  current_step: LessonStepKeySchema.optional(),
+  step_subindex: z.number().int().nonnegative().optional(),
+  pre_challenge_choice_id: z.string().optional(),
+  pre_challenge_confidence: ConfidenceSchema.optional(),
+  needs_far_transfer_retry: z.boolean().optional(),
 });
 
 export const CaseAttemptSchema = z.object({
   id: z.string().min(1),
   unit_id: z.string().min(1),
-  widget_type: z.enum(['P1', 'P2', 'P3', 'P4', 'P5', 'P6']),
+  widget_type: z.enum([
+    'P1',
+    'P2',
+    'P3',
+    'P4',
+    'P5',
+    'P6',
+    'pre_challenge',
+    'far_transfer',
+  ]),
   confidence: ConfidenceSchema,
   payload: z.unknown(),
   is_correct: z.boolean(),
@@ -59,6 +81,7 @@ export const SyncPayloadSchema = z.object({
   field_logs: z.array(FieldLogSchema),
 });
 
+export type LessonStepKey = z.infer<typeof LessonStepKeySchema>;
 export type UnitStatus = z.infer<typeof UnitStatusSchema>;
 export type ReviewStage = z.infer<typeof ReviewStageSchema>;
 export type Confidence = z.infer<typeof ConfidenceSchema>;

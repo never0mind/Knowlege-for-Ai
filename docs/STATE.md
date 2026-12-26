@@ -11,7 +11,8 @@
 ## Статус разработки (Агент-Разработчик)
 - **Этап 1 (Скелет + дизайн-система + CI):** выполнен. Поднят Vite + React + TS + Tailwind v4, `Warm Paper` / `Warm Ink` токены из `DESIGN.md`, строгий CSP (`default-src 'self'`, без `unsafe-eval`), точечный `@fontsource` (`cyrillic` + `latin`: `~196 КБ` все `.woff2`, закрыт `D3`), витрина с проверкой `api.github.com` (`D1`, `D2`) и `.github/workflows/deploy.yml` (`D8`). Референсные `.jpeg` перенесены и сжаты в `docs/assets/` (`D7`).
 - **Этап 2 (`src/schemas/content.ts` + валидатор + демо):** выполнен. Созданы `src/schemas/content.ts` (по `SPEC.md` и `CR-01..CR-06`), `src/schemas/progress.ts`, гибридный безопасный движок `P1` без `eval` (`src/engine/safe-expr.ts` + `src/engine/p1-models.ts`, 6 моделей + `custom_formula`), скрипт `scripts/validate-content.ts` (встроен в `npm run build`, закрывает `D9`), загрузчик `src/content/loader.ts` и 2 полных демо-юнита в `content/demo/` (`m0-01-gross-margin-demo.json`, `m1-a-01-strategy-core-demo.json`).
-- **Следующий шаг:** Агент-Контента может писать боевые `.json`-юниты в `content/modules/` под `src/schemas/content.ts` и проверять их через `npm run validate:content` (или `npm run build`). Разработчик после одобрения Димы переходит к Этапу 3 (учебный движок, карта курса и UI виджетов `P1-P7` под `375px`).
+- **Этап 2.5 (`CR-07..CR-12` + выбор шрифта):** выполнен. Починены 4 предметные модели в `src/engine/p1-models.ts` (`CR-11`), расширены `src/schemas/content.ts` и `src/schemas/progress.ts` (`CR-07..CR-10`), добавлен CI-линтер `ru-native` (`src/schemas/contentLint.ts`, `CR-12`) в `scripts/validate-content.ts`, добавлен переключатель шрифта `Source Serif 4` (ближайший кириллический аналог `Ivar` со `stripe.press`) vs `Literata` в шапке.
+- **Следующий шаг:** Агент-Контента может писать боевые `.json`-юниты в `content/modules/` под `CR-07..CR-12`. Разработчик переходит к Этапу 3 (State Machine, карта курса, виджеты `P1-P7` под `375px`).
 
 ## Статус контента (Агент-Контента)
 - **Независимый аудит по всем 4 фронтам:** завершён (1. предметная математика `src/engine/p1-models.ts` и код схем; 2. фактчек и матрица `docs/CASE_BANK.md` из `30` кейсов; 3. сквозная связность `М0 -> М1 (14 Ядро + 2 Глубокий) -> М2..М5` и отчёт 2026-2031; 4. крайние случаи State Machine, адаптив `375px` и чистка `ru-native` / временных ссылок).
@@ -47,7 +48,7 @@
 - **`CR-06 [DONE]` — Мягкая кросс-файловая валидация (`C9`/`D9`):** (`scripts/validate-content.ts`: строгая проверка `depends_on` / `mixed_topics` в наполненных модулях, `[WARN]` для пустых модулей и `related_units`)
   - `depends_on` валидируется строго внутри существующих модулей;
   - добавить `related_units?: string[]` для ссылок на ещё не созданные М2-М5 (без падения сборки).
-- **`CR-07 [OPEN]` - Макро-карта блока, крайние случаи State Machine, гранулярный `m0_diagnostic` и монотонный Gist-merge:**
+- **`CR-07 [DONE]` - Макро-карта блока, крайние случаи State Machine, гранулярный `m0_diagnostic` и монотонный Gist-merge:** (схемы `src/schemas/content.ts` и `src/schemas/progress.ts` обновлены; реализация State Machine и `merge.ts` — в Этапе 3)
   - *Карта блока:* optional `block_epitome` (`{ block_id, problem_questions[], nodes[], edges[] }`; на `375px` рендерить списком из 4 вопросов без SVG-графов) + `epitome_node_id?: string` и `zoom_out_synthesis?: string` в `TopicUnitSchema` (после Этапа 4).
   - *`src/schemas/progress.ts` и State Machine:*
     1. В `CaseAttemptSchema.widget_type` добавить `'pre_challenge'` и `'far_transfer'`.
@@ -56,22 +57,22 @@
     4. **Покомпонентный зачёт `m0_diagnostic`:** засчитывать `m0-01..m0-06` индивидуально по `question.topic_id` (верный ответ + `confidence >= 2` -> `completed`, ошибки или `confidence === 1` остаются `not_started` для точечного добора).
     5. **Честный `Interleaved Block Exam` (`P6`):** добавить optional `noise_data` в `ExamQuestionSchema`, скрывать `topic_id` и перемешивать вопросы в UI, а в `mastered` переводить только те `topic_id`, где не было ошибки на экзамене.
     6. **Монотонный Merge в Gist Sync:** сливать `user_progress` через `maxRank(status)` и `Math.max(review_stage)`, чтобы оффлайн-телефон не затирал `completed/mastered` обратно в `in_progress`.
-- **`CR-08 [OPEN]` - Апгрейд слоёв теории под Концепцию v2 и мобильную плотность `375px`:**
+- **`CR-08 [DONE]` - Апгрейд слоёв теории под Концепцию v2 и мобильную плотность `375px`:** (`src/schemas/content.ts` + проверка `pre_challenge_feedback` в `scripts/validate-content.ts`)
   - в `AltExplanationsSchema`: добавить `concrete_anchor?: { text: string; analogy_limit?: string }` (на `375px` рендерить компактными кнопками-пилюлями `[Интуиция]` `[Линза БИ]`, раскрывающими одну карточку по тапу; `eli5` оставить optional для демо);
   - добавить активные `objection_checks?: Array<{ id: string; claim: string; options: ExplainedOption[] }>` в финальном шаге Этапа 2 (`faq_checks` оставить optional);
   - в `TopicUnitSchema.steps`: добавить `deep_dive?: DeepDiveSchema` на уровне темы (1 свёрнутый блок в конце Этапа 2);
   - для боевых юнитов `content/modules/` проверять обязательность `pre_challenge_feedback` в `theory_sections[0]`.
-- **`CR-09 [OPEN]` - Таксономия кейсов (`375px` вкладки), адаптив таблиц и поля практики 4C/ID:**
+- **`CR-09 [DONE]` - Таксономия кейсов (`375px` вкладки), адаптив таблиц и поля практики 4C/ID:** (`src/schemas/content.ts`)
   - в `CaseCardSchema` (optional): `role?: 'canonical' | 'transfer_pair' | 'anti_case' | 'edge_case'` и `evidence_tier?: 1 | 2 | 3`. На `375px` `2` основных кейса (`is_primary: true`) показывать через вкладки `Кейс 1 | Кейс 2` с `structural_question` сразу под ними, остальные - в свёрнутой полке «Ещё кейсы»; таблицы с текстовыми ячейками длиннее 25-30 символов на `< 640px` рендерить вертикальными карточками `ключ: значение`;
   - в виджетах `P1-P4` (optional): `optional?: boolean` (доп. практика не блокирует `completed`) и `just_in_time_hint?: string` (свёрнутая памятка в Этапе 3, скрыта в Этапе 4).
-- **`CR-10 [OPEN]` - Массив карточек повторения `retrieval_cards[]` (`1-3` шт. на `3 -> 10 -> 30` дней):**
+- **`CR-10 [DONE]` - Массив карточек повторения `retrieval_cards[]` (`1-3` шт. на `3 -> 10 -> 30` дней):** (`src/schemas/content.ts`)
   - в `TopicUnitSchema.steps`: добавить optional `retrieval_cards?: RetrievalCard[]` (`min(1).max(3)`), сохранив `retrieval_card` для совместимости с демо-юнитами.
-- **`CR-11 [OPEN]` - Починка 4 предметных математических ошибок в `src/engine/p1-models.ts`:**
+- **`CR-11 [DONE]` - Починка 4 предметных математических ошибок в `src/engine/p1-models.ts`:** (`src/engine/p1-models.ts` + `src/engine/__tests__/p1-models.test.ts`)
   1. `binet_brand_activation`: убрать чистую линейность по `brandRatio` и `activationRatio` (сейчас оптимум `60/40` невозможен - максимум прибыли всегда при `0%` бренда!). Ввести убывающую отдачу (`brandRatio ** 0.65`, `activationRatio ** 0.55`) и мультипликативную синергию `baseDemand` с активацией, чтобы на горизонте `18-24` мес. максимум прибыли лежал в зоне `~55-65%` бренда, а на `3-6` мес. выигрывала активация.
   2. `wtp_elasticity_tiers`: убрать жёсткий пол `Math.max(0.08, ...)` у `proShare` и независимость спроса от `pro_price` (сейчас задирание `pro_price` до бесконечности линейно растит прибыль!). Ввести эластичное затухание спроса Pro-сегмента выше эталонного `pro_wtp` и параметр `fence_strength` (утечка в базовый тариф при слабом разграничении), чтобы прибыль имела реальный колоколообразный максимум.
   3. `cac_ltv_payback`: считать `payback_months` по когортному кумулятивному потоку с учётом `monthly_churn_pct` (сейчас `cac / monthlyContribution` игнорирует отток и показывает окупаемость даже при `LTV < CAC`!). При `LTV <= CAC` возвращать `value: 999, formatted: 'Не окупается'`.
   4. `cep_reach_duplication`: ввести вогнутость убывающей отдачи (`Math.sqrt`) вместо линейного угла `100%` и задействовать либо удалить мёртвый массив `qPointsNewBuyers`.
-- **`CR-12 [OPEN]` - Автоматический CI-линтер `ru-native` в `scripts/validate-content.ts`:**
+- **`CR-12 [DONE]` - Автоматический CI-линтер `ru-native` в `scripts/validate-content.ts`:** (`src/schemas/contentLint.ts` + `scripts/validate-content.ts`)
   - для всех файлов в `content/modules/**/*.json` валидировать строковые поля на отсутствие запрещённых тире (`—`, `–`), временных URL `vertexaisearch.cloud.google.com` и стоп-штампов (`в современном мире`, `стоит отметить`, `давайте разберёмся`, `ключ к успеху`).
 
 ---

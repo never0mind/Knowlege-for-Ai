@@ -1,8 +1,16 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
-:root {
+:root,
+[data-serif='source-serif-4'] {
+  --font-serif: 'Source Serif 4', Georgia, serif;
+}
+
+[data-serif='literata'] {
   --font-serif: 'Literata', Georgia, serif;
+}
+
+:root {
   --font-sans: 'Golos Text', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
@@ -33,6 +41,11 @@ h3,
 .font-editorial {
   font-family: var(--font-serif);
   font-optical-sizing: auto;
+}
+
+.font-editorial-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
 }
 
 h1,

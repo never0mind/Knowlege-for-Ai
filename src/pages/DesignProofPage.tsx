@@ -199,8 +199,13 @@ export function DesignProofPage() {
               color: 'var(--text-secondary)',
             }}
           >
-            Хорошая стратегия начинается с диагностики главного ограничения, а не
-            со списка желаемых показателей роста.
+            <p className="font-editorial-italic text-base" style={{ color: 'var(--text-primary)' }}>
+              «Хорошая стратегия начинается с диагностики главного ограничения, а не
+              со списка желаемых показателей роста».
+            </p>
+            <footer className="font-editorial-italic mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
+              Richard Rumelt, Good Strategy Bad Strategy
+            </footer>
           </blockquote>
         </section>
 
