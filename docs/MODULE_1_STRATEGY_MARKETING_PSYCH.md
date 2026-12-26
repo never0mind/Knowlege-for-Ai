@@ -1,96 +1,89 @@
-# Глубокое исследование Пилотного Модуля: Стратегический менеджмент, маркетинг и психология выбора
+# Пилотный Модуль М1: Стратегический менеджмент, маркетинг и психология выбора
 
-## 1. Зачем учить именно это в 2026–2031 гг.
-- **Коммодитизация производства:** когда код и базовый контент стоят около нуля, побеждают не «более дешёвые фичи», а точное позиционирование, отличимость бренда (distinctiveness) и контроль внимания.
-- **Agentic Commerce (двойной слой):** покупки всё чаще проходят через ИИ-агентов (поиск, сравнение спецификаций). Выживают бренды, у которых есть: (1) техническая читаемость для агентов и (2) сильная ментальная доступность в голове человека, чтобы человек попросил у агента конкретный бренд, а не «самый дешёвый аналог» ([reachroller.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFzt2pD9KdM4161n9DbYe9-3nSBSc21VQRcBZJ2XodD6JdKaf8RnULQTNznrDMXgaXAeC9cKHVBKTldqf8NzvjE_rHsx3QPnWJPMOpajdJPnHlWTUQiArZZpwjIO38X8_IKew2VwqW_xCPD), [invisibletech.ai](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHepWjZ1fR_dZsP9h3OX6Lh5EBqbUJjiLuCE_AOJtaCDRPCkwGUxQMKdFUs-Vy6stn6RSGoIYltpnH5uO31tM-VDYGaQRi1DIVY4Rl-itF6NP837VgxjE-NvSoH7FpHZdOthyZp5F22Eg==)).
-- **Человеческая премия:** в море однотипного AI-контента («AI slop») иррациональная психология выбора, доверие и авторский характер бренда становятся главным источником маржи ([fs.blog](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFNbY7KFzDXf0m3_dlX6T0ioAOMi845jkRcvzzU0vfT1RoY5Twfb4y84Tfwnl8WyQ76i4qbckP1J0Pb8I6KPlWa7COBoQfuJslt6dzgT1QKO-EiwM732HT4_iNvryFyNEs8Qha5DZw8pgq4Rzg_TMvVew==)).
+## 1. Аудит «золотой середины»: почему именно такой состав и не меньше/не больше
 
----
+Чтобы модуль не превратился ни в поверхностный конспект, ни в бесконечный учебник на год, мы собрали его вокруг **канона практической стратегии и поведенческой науки** (Rumelt, Lafley & Martin, Helmer, Ritson, Sharp, Romaniuk, Ramanujam, Kahneman, Thaler, Cialdini, Sutherland).
 
-## 2. Ключевой методический узел: спор двух великих школ (Sharp vs Ritson/Rumelt)
+- **Итоговый размер:** **М0 (25-минутный пререквизит, 5 понятий)** + **16 сфокусированных тем** (разделены на **12 тем обязательного ядра** и **4 темы глубокого слоя**) + **4 полевые миссии** (по 1 в конце каждого блока).
+- **Почему именно 16:** меньше (8–10 тем) — выпадают целые критические опоры (например, атрибуция/инкрементальность, WTP, Category Entry Points или законы роста Sharp); больше (25+ тем) — начинается дублирование с М2/М3/М5 и перегрузка на 3 курсе ВШЭ.
 
-Большинство курсов замалчивают главное противоречие современного маркетинга:
-- **Школа Byron Sharp / Ehrenberg-Bass (*How Brands Grow*):** бренды растут не за счёт узкой «лояльности фанатов» и уникального УТП, а за счёт **массового охвата, проникновения среди редких покупателей (light buyers), ментальной и физической доступности** и **отличимости** (цвета, персонажи, логотипы) вместо выдуманной дифференциации ([adweek.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQES8UArjedIXRRtQd3CYuITO_Jn6M23fwusZRP4UHfCozYJcciTffEOtLjbqvb96UMJYOU31tJCHqyInSLOSDnLr86tfzHPcvM_zqsoN5Qr9dHj167cLmWNia5UKO1ruaU=)).
-- **Школа Mark Ritson & Richard Rumelt (*Mini MBA*, *Good Strategy Bad Strategy*):** стратегия — это **жёсткий выбор и отказ от лишнего** («если целишься во всех — не попадёшь ни в кого»), чёткое таргетирование и позиционирование ([minimba.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEKrbPNdLHkPmktN1hH-P-Twpjz4XmZCsMh0JrFep_WrF3vqcMBvWsUPP_7MtK5faraGh2kFUTQCqbPkIoAqVg2uMXdbwB8Kj7a6uOMRWFya-IUjg15jpUq1cAU), [adweek.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQES8UArjedIXRRtQd3CYuITO_Jn6M23fwusZRP4UHfCozYJcciTffEOtLjbqvb96UMJYOU31tJCHqyInSLOSDnLr86tfzHPcvM_zqsoN5Qr9dHj167cLmWNia5UKO1ruaU=)).
+### Что сознательно перенесено в другие модули и что отсечено
 
-**Как мы их примиряем в курсе (практический синтез):**
-Граница применимости зависит не только от бюджета, но и от **типа категории**:
-- В **B2B, сложных/нишевых продуктах и на старте с малым бюджетом** работает **фокус и жертвы (Rumelt / Ritson)** — ты не можешь купить массовый охват, и сегментация критична.
-- В **масс-маркете и категориях с частым/низкововлечённым выбором (FMCG, массовые сервисы)** работают **законы Ehrenberg-Bass (Sharp)** — бренды делят общих покупателей (Duplication of Purchase), а рост идёт через охват редких покупателей и узнаваемость. Понимание *этой развилки* сразу ставит тебя выше 90% маркетологов.
+| Категория | Что именно | Куда делось и почему |
+|---|---|---|
+| **Перенесено в М2** *(не потеряно)* | Строгая статистика A/B-тестов, p-value, полный разбор P&L и финансового моделирования | Чтобы не дублировать математику и аналитику данных внутри маркетинга |
+| **Перенесено в М3** *(не потеряно)* | Детальный UX-разбор онбординга, петли удержания (retention loops), модели монетизации IT и офлайн-гибриды | Относится к проектированию продукта, а не к рыночной стратегии |
+| **Перенесено в М5** *(не потеряно)* | Живые B2B/B2C-переговоры, скрипты звонков, работа со скрытыми возражениями | Лучше отрабатывается в отдельном модуле диалогов |
+| **Отсечено как шум** | Кнопки рекламных кабинетов (Директ, Ads), тактическое SEO, шаблоны SMM-постов, классический SWOT «для галочки», размытые «миссии бренда» | Инструменты устаревают за 3–6 месяцев, а SWOT/миссии без выбора и жертвы критикуются самими Rumelt и Ritson как «плохая стратегия» |
 
 ---
 
-## 3. Полная программа модуля М1 (Пререквизит М0 + 4 блока, 16 тем + 4 полевые миссии)
+## 2. Порог входа с нуля: пререквизит М0 (25–30 минут до Темы 1)
 
-> **Встроенный пререквизит М0 (20 минут перед стартом):** 3 быстрые задачи-напоминания по марже, CAC/LTV и базовому проценту (*base rate*), чтобы пилот был полностью автономен до написания Модуля 2.
+Чтобы модуль можно было проходить **с нуля** без скрытых допущений (а студентам 3 курса БИ ВШЭ не тратить время на знакомое — предусмотрен **быстрый 5-минутный входной тест для пропуска М0**), перед Темой 1 встроены **6 микро-юнитов М0** (по 3–5 минут каждый):
 
-| № | Тема | Ключевые первоисточники | Связи с др. модулями | Интерактив на сайте (без API) | Работа во внешнем ИИ-чате (роль) | Фильтр ВШЭ (3 курс) |
+1. **Валовая маржа vs выручка:** почему рост продаж в штуках или выручке может вести к банкротству.
+2. **CAC, LTV и срок окупаемости (CAC Payback):** сколько стоит привлечь клиента, сколько он приносит и как быстро возвращаются деньги.
+3. **Альтернативная стоимость (*Opportunity Cost*):** выбирая одно, ты теряешь лучший альтернативный вариант — цена выбора в стратегии.
+4. **Базовый процент (*Base Rate*) и ошибка выборки:** почему опрос 10 лояльных друзей ничего не говорит о рынке.
+5. **Контрольная группа и корреляция ≠ причинность:** на примере «реклама до и после» — почему рост продаж после запуска кампании ещё не доказывает её вклад.
+6. **Факт vs гипотеза:** отличие подтверждённого рыночного поведения от красивого предположения.
+
+---
+
+## 3. Разрешение главного спора маркетинга (Sharp vs Ritson/Rumelt)
+
+В курсе честно разбирается главное противоречие индустрии, чтобы не учить взаимоисключающим догмам:
+- **Школа Rumelt / Lafley & Martin / Ritson:** стратегия — это жёсткий выбор «где играть и как выигрывать», отказ от лишних сегментов и точное позиционирование ([minimba.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEKrbPNdLHkPmktN1hH-P-Twpjz4XmZCsMh0JrFep_WrF3vqcMBvWsUPP_7MtK5faraGh2kFUTQCqbPkIoAqVg2uMXdbwB8Kj7a6uOMRWFya-IUjg15jpUq1cAU), [hustlebadger.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpqkiUjSdBUOwDkYG3jfZYjh-skMo9zTl5hW15S_x537hU053rY6e5iWj3plDNFpxGFFe7-U3catcUKKE8jP6wcpYZBe_CGvMERWmmMLswWdHpPzz74_jpa11eSmT09w6-sQuE0fVI5EThCXXyBwpvIxziz_pu0go5cTcHCyBB7300Go_tDqwAId0YH0Rd-nni2sbkFPrh)).
+- **Школа Ehrenberg-Bass (Byron Sharp, Jenni Romaniuk):** в массовых категориях бренды делят одних и тех же покупателей (*Duplication of Purchase*), а рост идёт через охват редких покупателей, **ментальную и физическую доступность** и **отличимость** (активы бренда), а не через узкую «лояльность фанатов» ([adweek.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQES8UArjedIXRRtQd3CYuITO_Jn6M23fwusZRP4UHfCozYJcciTffEOtLjbqvb96UMJYOU31tJCHqyInSLOSDnLr86tfzHPcvM_zqsoN5Qr9dHj167cLmWNia5UKO1ruaU=), [quantilope.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFYRado2uAkf2-vsenAYGnJrBrNXvGwzvffvEV2nFYVkO2ph6MCVme685wmLrUtQalYxcSEQZy3oPx43g5s9fUPD8-Nn88UcN4MjSg4YihepossvMijTZ_e9ozhbAQUwul31vDbtpM-kbP130-lA9s=)).
+
+**Синтез по типу категории и масштабу:**
+- На **старте с малым бюджетом** и в **B2B / нишевых / сложных продуктах** работает жёсткий фокус и жертвы (Ritson / *Playing to Win*).
+- При **выходе в массовые категории (B2C, частый выбор)** включаются законы Ehrenberg-Bass и работа с *Category Entry Points*.
+
+---
+
+## 4. Строгая логическая программа (16 тем + 4 миссии)
+
+Каждая последующая тема опирается **только на М0 и уже пройденные номера тем**. Обозначения паттернов UX (`P1–P6`) см. в `docs/PEDAGOGY_UX_SYSTEM.md`.
+
+| № | Тема | Опирается на | Уровень | Ключевые первоисточники | Конкретный UX-виджет на сайте (`P1–P6`) | Роль внешнего ИИ-чата |
 |---|---|---|---|---|---|---|
-| **БЛОК A** | **Стратегический менеджмент и диагностика** | | | | | |
-| 1 | Ядро стратегии vs «плохая стратегия» | Richard Rumelt (*Good Strategy Bad Strategy*) | М2, М3 | Кейс «Найди воду и подмену цели стратегией» | **AI Coach:** разбор стратегии реального проекта | Сразу отсекаем «цели и KPI» от стратегии |
-| 2 | Стратегия как выбор, жертва и структура отрасли | Rumelt, Michael Porter (5 сил — кратко) | М3 | 2-таповый кейс: от чего компания должна отказаться | **AI Tutor:** сократический допрос по отказу от сегментов | Фокус на цене альтернативы (opportunity cost) |
-| 3 | Рыночная ориентация и исследование «наоборот» | Mark Ritson (*Mini MBA*: qual vs quant) | М2, М3 | Задача: почему чистый SQL/кластер без гипотезы бесполезен | **AI Simulator:** интервью со скептичным клиентом | Мостик к анализу данных в ВШЭ |
-| 4 | Поведенческая сегментация вместо демографии | Mark Ritson, Clayton Christensen (JTBD) | М3, М5 | Пересборка сегмента «25–35 лет» в сценарии боли | **AI Coach:** проверка твоей сегментации на реализм | Кратко теория, 80% практика сценариев |
-| *Миссия A* | *Полевая миссия блока A (в конце блока)* | *Реальный рынок* | *Слой 0* | *1 запись в `field_logs`: аудит стратегии/сегмента реального продукта* | *—* | *1 миссия на блок вместо рутины в каждой теме* |
-| **БЛОК B** | **Стратегический маркетинг, рост и измерение** | | | | | |
-| 5 | Таргетинг, Позиционирование (3Cs) и выбор канала (GTM) | Mark Ritson (*Mini MBA*), экономика каналов | М3, М5 | Teardown позиционирования 2 конкурентов + фильтр CAC/LTV | **AI Simulator:** защита позиционирования перед CMO | Оценка через 3Cs без абстрактных «миссий» |
-| 6 | Законы роста Ehrenberg-Bass (Mental & Physical Availability) | Byron Sharp (*How Brands Grow*) | М3 | Задачи на закон дублирования покупок и light buyers | **AI Student:** объясни закон Sharp «новичку» без жаргона | Противоядие от культа «сверхлояльности» |
-| 7 | Отличимость (Distinctiveness) vs Дифференциация | Byron Sharp, Mark Ritson | М3 | Сравнение узнаваемых активов брендов (без текста) | **AI Coach:** аудит отличимости выбранного бренда | Связка с дизайном и UX (Figma) |
-| 8 | 4P и баланс «Долгий бренд / Короткая активация» | Mark Ritson, Les Binet & Peter Field (60/40) | М2, М3 | Баланс бренд-билдинга vs перформанс-активации | **AI Coach:** разбор перекоса бюджета в перформанс | Связка с юнит-экономикой из М0 |
-| 9 | **Измерение эффективности, инкрементальность и атрибуция** | Методы MMM, Holdout / Geo-lift тесты, iROAS | М2, М3 | Задача: «почему Last-Click врёт и как доказать инкрементальность» | **AI Coach:** дизайн простого holdout-теста | Сильная опора на математику/статистику ВШЭ |
-| 10 | Маркетинг в эпоху Agentic Commerce | Отчёты по Agentic Commerce (2025–2026), Sharp | М3, М4 | Чек-лист «видит ли продукт ИИ-агент + помнит ли человек» | **AI Simulator:** ты убеждаешь агента-закупщика | Новое для всех — глубокий разбор |
-| *Миссия B* | *Полевая миссия блока B (в конце блока)* | *Реальный рынок* | *Слой 0* | *1 запись в `field_logs`: разбор воронки/атрибуции живого бизнеса* | *—* | *Проверка теории на реальных данных* |
+| **БЛОК A** | **Стратегия, выбор и диагностика рынка** | | | | | |
+| 1 | Ядро стратегии vs «плохая стратегия» | М0 (п. 6) | **Ядро** | Richard Rumelt (*Good Strategy Bad Strategy*) | `P2` + `P4`: сравни 2 документа компании и найди, где цели/вода подменяют стратегию | **AI Coach:** аудит стратегии выбранного проекта |
+| 2 | Каскад «Playing to Win» и 7 Powers (рвы) | М0 (п. 3), Т1 | **Ядро** | Lafley & Martin (*Playing to Win*), Hamilton Helmer (*7 Powers*) | `P3` + `P4`: каскад «Где играть / Как побеждать» + выбор защитного рва (Counter-Positioning, Switching Costs) | **AI Tutor:** допрос по выбору «от чего отказываемся» |
+| 3 | Рыночная ориентация и исследование «наоборот» | М0 (п. 4–6), Т1 | **Ядро** | Mark Ritson (*Mini MBA*: qual vs quant) | `P4`: почему технически чистый SQL/опрос провалился без правильной гипотезы | **AI Simulator:** интервью со скептичным клиентом |
+| 4 | Поведенческая сегментация и JTBD | М0 (п. 4), Т3 | **Ядро** | Mark Ritson, Clayton Christensen (JTBD) | `P2` + `P4`: сравни демографический бриф «25–35 лет» и JTBD-сценарий, выбери главный триггер входа (свой сегмент — в `P6`) | **AI Coach:** стресс-тест твоей сегментации |
+| *Миссия A* | *Полевая миссия блока A* | Т1–Т4 | **Ядро** | Реальный рынок | `P6`: 1 запись в `field_logs` — разбор стратегии и сегмента реального бизнеса | *—* |
+| **БЛОК B** | **Рост бренда, доступность и измерение** | | | | | |
+| 5 | Позиционирование (3Cs) и экономика канала (GTM) | М0 (п. 1–2), Т2, Т4 | **Ядро** | Mark Ritson (*Mini MBA*), GTM-экономика | `P1` + `P4`: ползунок CAC/LTV/Payback по каналам + тест позиционирования 3Cs | **AI Simulator:** защита позиционирования перед CMO |
+| 6 | Законы Ehrenberg-Bass: Mental & Physical Availability | Т4, Т5 | **Ядро** | Byron Sharp (*How Brands Grow*), Jenni Romaniuk (*CEPs*) | `P4` + `P1`: отбери 3 реальных *Category Entry Points* из 8 кандидатов-пустышек + симулятор дублирования покупок | **AI Student:** объясни Sharp без жаргона |
+| 7 | Отличимость (Distinctiveness) vs Дифференциация | Т5, Т6 | **Ядро** | Byron Sharp, Mark Ritson | `P2`: тест узнаваемых активов брендов (убери логотип — узнают ли бренд?) | **AI Coach:** аудит отличимости бренда |
+| 8 | 4P и баланс «Долгий бренд / Короткая активация» | М0 (п. 1–2), Т5–Т7 | **Ядро** | Les Binet & Peter Field (60/40), Ritson | `P1`: ползунок бюджета «Бренд vs Перформанс» на 12 мес. (роль цены в 4P кратко; глубоко — в Т13) | **AI Coach:** разбор перекоса в дешёвый перформанс |
+| 9 | Инкрементальность, атрибуция и MMM | М0 (п. 4–5), Т8 | **Глубокий** | Holdout / Geo-lift тесты, MMM, iROAS | `P1` + `P4`: «почему Last-Click врёт» — симулятор пересчёта реального вклада рекламы | **AI Coach:** дизайн простого holdout-теста |
+| 10 | Маркетинг в эпоху Agentic Commerce | Т5, Т6, Т8 | **Глубокий** | Отчёты по Agentic Commerce (2025–2026) | `P3`: пошаговый теардаун карточки товара («на каком шаге ИИ-агент отсеял продукт, а на каком забыл человек») | **AI Simulator:** убеди агента-закупщика |
+| *Миссия B* | *Полевая миссия блока B* | Т5–Т8 *(+ Т9–Т10 опц.)* | **Ядро** | Реальный рынок | `P6`: 1 запись в `field_logs` — аудит воронки/CEPs (или атрибуции) живого бренда | *—* |
 | **БЛОК C** | **Психология выбора, цена и поведенческая экономика** | | | | | |
-| 11 | Смерть рационального покупателя и искажения фаундера | Herbert Simon, Kahneman (Система 1/2, эвристики) | М2, М5 | Быстрые кейсы: где сам фаундер/аналитик попал в искажение | **AI Tutor:** разбор собственного недавнего выбора | Сжато (базу ВШЭ не повторяем), упор на ошибки фаундера |
-| 12 | Теория перспектив, Loss Aversion и ментальный учёт | Kahneman, Richard Thaler (*Misbehaving*) | М3, М5 | Переупаковка скидки в «защиту от потери» (2-таповый тест) | **AI Simulator:** тест оффера на экономном клиенте | Связь с экономикой поведения |
-| 13 | **Оценка готовности платить (WTP) и ценовая эластичность** | Van Westendorp, Gabor-Granger, Value-based pricing | М2, М3 | Кейс на выбор ценовой сетки без каннибализации тарифов | **AI Coach:** проверка твоей модели ценообразования | Закрывает разрыв между психологией и деньгами |
-| 14 | Архитектура выбора, фрейминг и психология цены | Thaler & Sunstein (*Nudge*), Decoy / Present Bias | М3, М5 | Разбор тарифов SaaS (эффект приманки, дефолты) | **AI Coach:** пересборка 3 тарифных планов | Прямое применение к цифровым продуктам |
-| 15 | Алхимия бренда, социальное влияние и Dark Patterns | Rory Sutherland (*Alchemy*), Robert Cialdini (*Influence*) | М3, М5 | Разбор: «где табличная логика убила ценность» + этика | **AI Simulator:** придумать психологический moonshot | Отделение влияния от токсичных тёмных паттернов |
-| *Миссия C* | *Полевая миссия блока C (в конце блока)* | *Реальный рынок* | *Слой 0* | *1 запись в `field_logs`: аудит тарифов/оффера и 1 тест в жизни* | *—* | *Практика на реальных ценах* |
+| 11 | Ограниченная рациональность и искажения фаундера | М0 (п. 4–6), Т3 | **Ядро** | Herbert Simon, Daniel Kahneman (Система 1/2) | `P2` + `P4`: быстрые кейсы, где сам основатель/аналитик попал в когнитивную ловушку | **AI Tutor:** разбор недавнего решения |
+| 12 | Теория перспектив, Loss Aversion и ментальный учёт | Т11 | **Ядро** | Kahneman & Tversky, Richard Thaler (*Misbehaving*) | `P2`: переупаковка оффера «скидка» vs «защита от потери» с реальным откликом | **AI Simulator:** тест оффера на экономном клиенте |
+| 13 | Проектирование вокруг цены (WTP и эластичность) | М0 (п. 1–2), Т5, Т12 | **Ядро** | Ramanujam (*Monetizing Innovation*), Van Westendorp, Gabor-Granger | `P1`: интерактивный график ценовой эластичности и тест каннибализации тарифов | **AI Coach:** аудит ценовой модели |
+| 14 | Архитектура выбора, дефолты и эффект приманки | Т12, Т13 | **Ядро** | Thaler & Sunstein (*Nudge*), Decoy / Present Bias | `P2` + `P3`: разбор 3-тарифной сетки SaaS (найди, где сломали конверсию) | **AI Coach:** пересборка 3 тарифных планов |
+| 15 | Алхимия бренда, социальное влияние и Dark Patterns | Т7, Т11, Т14 | **Глубокий** | Rory Sutherland (*Alchemy*), Robert Cialdini (*Influence*) | `P2` + `P4`: где логика Excel убила ценность + граница этики и Dark Patterns | **AI Simulator:** придумать психологический moonshot |
+| *Миссия C* | *Полевая миссия блока C* | Т11–Т14 *(+ Т15 опц.)* | **Ядро** | Реальный рынок | `P6`: 1 запись в `field_logs` — аудит тарифов/цены живого сервиса | *—* |
 | **БЛОК D** | **Сквозная интеграция** | | | | | |
-| 16 | Сквозная диагностика живого бренда/продукта + итоговая миссия | Синтез Rumelt + Ritson + Sharp + Sutherland | М1–М5 | Чек-лист полной диагностики (Diagnosis → 4P → WTP → Choice) + `field_logs` | **AI Coach:** жёсткая критика твоего разбора компании | Главная проверка связности всех 15 тем |
+| 16 | Полная диагностика бренда (от Стратегии до Цены) | Т1–Т8, Т11–Т14 *(+ Глубокий опц.)* | **Ядро** *(финал)* | Синтез Rumelt + Helmer + Ritson + Sharp + Sutherland | `P3` + `P6`: пошаговый разбор реальной компании + итоговая запись в `field_logs` | **AI Coach:** жёсткая защита твоего разбора |
 
 ---
 
-## 4. База открытых кейсов для насмотренности (без выдумок ИИ)
-
-Чтобы учиться на реальных рыночных исходах, а не на синтетических примерах, берём материалы из проверенных баз ([buchman.co.il](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG5r-rBTOb4NjbY1IW8mFCAqf8R8_c4c2JkuS1rSt4FrW6vDCH6aiaber4gK8pW2-Q9CtJbXofpV3cidPc5WaPkDy9eogYA0fPC0W6mXyrWWETl-aynYNvj6DxYWRIqeqdRY6d82nS_09I=), [apollodigital.io](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzaGV1Vo26UeG1hwTTzjWg5-3eDdAToUDA2aEhv4SVva_cIs8Le6WDUnPuX_N6FHyXVUP3vcH-fYGKPPBI8pydNFfdf6lvBJF7tF3KXa_3mgO3zpkH0dXl235BrZMAIzPSj3C639kJnFArYGW2qk5JOntW), [grothify.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExi2T0a5QCH_ZsCzVS5rMlkqp7l9hsNhTN_HqszNBj7AF7CiPWrSKZFI0dRv06Xq57AjKHreZa1kq3rEIEcabBLeJoIqCREjl334e57KRreI2B73056VL5e3PfvtdzndjP4qtGVNnRuxoqERzn0vXaviE=)):
-- **UX, конверсия и психология выбора:** *Baymard Institute* (`baymard.com/benchmarks`), *GoodUI* (`goodui.org` — реальные A/B-тесты), *Growth.Design* (`growth.design` — комикс-разборы психологии продуктов).
-- **Стратегия и рост:** публичные эссе *Reforge*, *Strategyzer* (Business Model / Value Proposition Canvas), *Eytan Buchman Data Marketing Teardowns*, *Business Case Weekly*.
-
-**3-шаговый фильтр разбора любого кейса (чтобы не просто «вдохновляться»):**
-1. *Context Isolation:* какое ограничение было у компании на старте (нет денег, высокий отток, перенасыщенный рынок)?
-2. *The Mechanics:* что именно сработало механически (часто — немасштабируемое действие или психологический сдвиг)?
-3. *Falsifiability:* можно ли это повторить сегодня или это сработало только из-за старых алгоритмов/эпохи?
-
----
-
-## 5. Эталонный шаблон «Пакета для внешнего ИИ-чата»
-
-Именно этот блок будет копироваться по 1 кнопке из каждого практического юнита приложения в умный чат:
-
-```text
-Ты — мой жёсткий спарринг-партнёр и методист по теме: [Название темы].
-Мой уровень: 3 курс Бизнес-информатики ВШЭ (не объясняй базовые термины, общайся на равных, по-русски и прямо).
-
-КОНТЕКСТ ЮНИТА:
-- Главная модель: [Краткая суть из первоисточника]
-- Реальный кейс / задача: [Условие кейса]
-
-ПРАВИЛА РАБОТЫ:
-1. Не поддакивай и не пиши дежурную похвалу («Отличная мысль!»).
-2. Роль на эту сессию: [AI Tutor / AI Coach / AI Simulator / AI Student].
-3. Задавай только ОДИН вопрос или давай ОДИН шаг за раз. Жди моего ответа.
-4. Когда оцениваешь мой ответ, укажи максимум 1 главную ошибку в логике и 1 главный упущенный рычаг. Мелочи стиля игнорируй.
-5. Чётко разделяй: «объективная ошибка в логике/данных» vs «спорная гипотеза, которую надо проверить на реальных людях».
-
-Начинай с первого вопроса / первой реплики по кейсу.
-```
+## 5. База реальных открытых кейсов (без выдумок ИИ)
+Используем публичные репозитории с проверенными метриками и исходами ([buchman.co.il](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG5r-rBTOb4NjbY1IW8mFCAqf8R8_c4c2JkuS1rSt4FrW6vDCH6aiaber4gK8pW2-Q9CtJbXofpV3cidPc5WaPkDy9eogYA0fPC0W6mXyrWWETl-aynYNvj6DxYWRIqeqdRY6d82nS_09I=), [apollodigital.io](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzaGV1Vo26UeG1hwTTzjWg5-3eDdAToUDA2aEhv4SVva_cIs8Le6WDUnPuX_N6FHyXVUP3vcH-fYGKPPBI8pydNFfdf6lvBJF7tF3KXa_3mgO3zpkH0dXl235BrZMAIzPSj3C639kJnFArYGW2qk5JOntW), [grothify.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExi2T0a5QCH_ZsCzVS5rMlkqp7l9hsNhTN_HqszNBj7AF7CiPWrSKZFI0dRv06Xq57AjKHreZa1kq3rEIEcabBLeJoIqCREjl334e57KRreI2B73056VL5e3PfvtdzndjP4qtGVNnRuxoqERzn0vXaviE=)):
+- **Baymard Institute** (`baymard.com/benchmarks`), **GoodUI** (`goodui.org`), **Growth.Design** (`growth.design`), **Strategyzer** (`strategyzer.com`), публичные эссе **Reforge**, **Eytan Buchman Data Marketing Teardowns**.
+- **Фильтр разбора любого кейса:** (1) *Context Isolation* (какое ограничение было на старте), (2) *The Mechanics* (что сработало механически), (3) *Falsifiability* (повторимо ли сегодня или зависело от старой эпохи/алгоритмов).
 
 ---
 
 ## 6. Ссылки на проверенные источники модуля
-1. Mark Ritson Mini MBA, Byron Sharp (Ehrenberg-Bass), Richard Rumelt: [minimba.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEKrbPNdLHkPmktN1hH-P-Twpjz4XmZCsMh0JrFep_WrF3vqcMBvWsUPP_7MtK5faraGh2kFUTQCqbPkIoAqVg2uMXdbwB8Kj7a6uOMRWFya-IUjg15jpUq1cAU), [adweek.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQES8UArjedIXRRtQd3CYuITO_Jn6M23fwusZRP4UHfCozYJcciTffEOtLjbqvb96UMJYOU31tJCHqyInSLOSDnLr86tfzHPcvM_zqsoN5Qr9dHj167cLmWNia5UKO1ruaU=), [georgepercy.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERK9QAsNX2mLBQqymeJtAFoRYZM5Dx9MZynUHDQCGbJB9_ksXnOLoUfjw0gGnhfAiGM_wgb2L_QtkSbCQA7LPisuVj9aaMu9IpYdDP1uFTmlF9tNcPv1xhoupsC_JFXAMNLjdxesZ5MJJwhrbhzwcyAJy34W5EVH-7tPFnEx2k7Nm1W2I14AUiBHVcuYAL)
-2. Поведенческая экономика и психология выбора (Kahneman, Thaler, Cialdini, Rory Sutherland): [culturecatch.in](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbYaZxHfIlwuB3XCN3k7rfvtWxoVvzZcRKi3WMg1HDfQXCerWRWLazhmPgXmcO8vpvoQ0maB_CZnY_rNyazef0llM3v3hgr3rf2m51kuLT0wY0tjjyoJ2sQDg82l0w08Eo3Dj5M7Ma_904jcyWshy0gJdkYKwO), [utah.edu](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFIAyynSd1JXCQklxkWNcwCXDldvXc4LEE6iSO5N1EnWhc1SHNbImKijW-J_CCdsI__sFFhRleyjKkNrrsgtXauhsdW2tSZTBhf0z99QhcUg71E67t6S_z8vmaebjSPd3eRR-RHVhtv3RYTQJifsPynGnyyG_V9a3t4bBkxU-vJW-q5oJGXpalme94CVLi-9x-9), [fs.blog](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFNbY7KFzDXf0m3_dlX6T0ioAOMi845jkRcvzzU0vfT1RoY5Twfb4y84Tfwnl8WyQ76i4qbckP1J0Pb8I6KPlWa7COBoQfuJslt6dzgT1QKO-EiwM732HT4_iNvryFyNEs8Qha5DZw8pgq4Rzg_TMvVew==)
-3. Agentic Commerce: [reachroller.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFzt2pD9KdM4161n9DbYe9-3nSBSc21VQRcBZJ2XodD6JdKaf8RnULQTNznrDMXgaXAeC9cKHVBKTldqf8NzvjE_rHsx3QPnWJPMOpajdJPnHlWTUQiArZZpwjIO38X8_IKew2VwqW_xCPD), [invisibletech.ai](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHepWjZ1fR_dZsP9h3OX6Lh5EBqbUJjiLuCE_AOJtaCDRPCkwGUxQMKdFUs-Vy6stn6RSGoIYltpnH5uO31tM-VDYGaQRi1DIVY4Rl-itF6NP837VgxjE-NvSoH7FpHZdOthyZp5F22Eg==)
-4. Методика преподавания (Cognitive Apprenticeship, Worked Examples, Mollick): [bcltraining.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE9QSxRlSGsX724LmxjnsoG8ogl0k-mjhDovRTFT-BUQqIO6SvGIXkGao8VunF9xnsnEpzL8-wDizwQl1VAh8dOVwRN7jFmn09-WEHvzpw3SkoeeCEDYrPA-iXKWp9bxKwU7i8fXKwAfsXuh8DF8grlkCC9dENH3Q==), [upenn.edu](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG7PGzbhx3NYQvpwHP6QPd4TQbXM5_qBzCUwzQOAoa6TI1Jbm9CnOHVTg98k3yM65MwerNcchzMyherS9ol7gxrJSz8gy9jyUY1HDn4y_1fwNrQHJPiFaC2UWXzX6YEN0Sq_lNnCdTpiW9KSPEPRFcL14f6Bw-v4bHTLto=)
+1. Стратегия и рвы (Rumelt, Lafley & Martin *Playing to Win*, Hamilton Helmer *7 Powers*): [hustlebadger.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpqkiUjSdBUOwDkYG3jfZYjh-skMo9zTl5hW15S_x537hU053rY6e5iWj3plDNFpxGFFe7-U3catcUKKE8jP6wcpYZBe_CGvMERWmmMLswWdHpPzz74_jpa11eSmT09w6-sQuE0fVI5EThCXXyBwpvIxziz_pu0go5cTcHCyBB7300Go_tDqwAId0YH0Rd-nni2sbkFPrh), [medium.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF9Yxmd1JYxxs-RlAzjKfYBg1_XEZG-WZgDtBvZjmkuqokW60ewiv_ABQZiDK-4y0xzuUO152N8WiL7KKnkLFXWGJ_0xYrfzANR9q7CPpPCdjaeOduit0CEXtkLlSnzUw51jOWuA3C292Lbf0PjUlFAppCNMi0fbH8=)
+2. Маркетинг, CEPs и монетизация (Ritson, Sharp, Romaniuk, Ramanujam): [minimba.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEKrbPNdLHkPmktN1hH-P-Twpjz4XmZCsMh0JrFep_WrF3vqcMBvWsUPP_7MtK5faraGh2kFUTQCqbPkIoAqVg2uMXdbwB8Kj7a6uOMRWFya-IUjg15jpUq1cAU), [adweek.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQES8UArjedIXRRtQd3CYuITO_Jn6M23fwusZRP4UHfCozYJcciTffEOtLjbqvb96UMJYOU31tJCHqyInSLOSDnLr86tfzHPcvM_zqsoN5Qr9dHj167cLmWNia5UKO1ruaU=), [quantilope.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFYRado2uAkf2-vsenAYGnJrBrNXvGwzvffvEV2nFYVkO2ph6MCVme685wmLrUtQalYxcSEQZy3oPx43g5s9fUPD8-Nn88UcN4MjSg4YihepossvMijTZ_e9ozhbAQUwul31vDbtpM-kbP130-lA9s=), [marketingscience.info](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHz9_YaIwwLmVI_9uWfhyoeB-ye6Y9GIxWLFsmQowfFZReBu6UEg7CJLSlACz7ZWMUwZjD1EhxYbR_g5YrBWM_BNsA3yejHXBVWRfXD_DNHsrWUJ8d2kSrEa1bISvUg9pxj2uN2hVC8MJN9Zlr35CXjxnbdB6tUWQdjnpv-BOA7698OqQvFLCJtBJAQQkO0FRNU5zjVCn-IBjdEldHRbFbNGVSvkHoFvQ==)
+3. Поведенческая экономика и алхимия (Kahneman, Thaler, Cialdini, Sutherland): [culturecatch.in](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbYaZxHfIlwuB3XCN3k7rfvtWxoVvzZcRKi3WMg1HDfQXCerWRWLazhmPgXmcO8vpvoQ0maB_CZnY_rNyazef0llM3v3hgr3rf2m51kuLT0wY0tjjyoJ2sQDg82l0w08Eo3Dj5M7Ma_904jcyWshy0gJdkYKwO), [utah.edu](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFIAyynSd1JXCQklxkWNcwCXDldvXc4LEE6iSO5N1EnWhc1SHNbImKijW-J_CCdsI__sFFhRleyjKkNrrsgtXauhsdW2tSZTBhf0z99QhcUg71E67t6S_z8vmaebjSPd3eRR-RHVhtv3RYTQJifsPynGnyyG_V9a3t4bBkxU-vJW-q5oJGXpalme94CVLi-9x-9), [fs.blog](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFNbY7KFzDXf0m3_dlX6T0ioAOMi845jkRcvzzU0vfT1RoY5Twfb4y84Tfwnl8WyQ76i4qbckP1J0Pb8I6KPlWa7COBoQfuJslt6dzgT1QKO-EiwM732HT4_iNvryFyNEs8Qha5DZw8pgq4Rzg_TMvVew==)
+4. Agentic Commerce: [reachroller.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFzt2pD9KdM4161n9DbYe9-3nSBSc21VQRcBZJ2XodD6JdKaf8RnULQTNznrDMXgaXAeC9cKHVBKTldqf8NzvjE_rHsx3QPnWJPMOpajdJPnHlWTUQiArZZpwjIO38X8_IKew2VwqW_xCPD), [invisibletech.ai](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHepWjZ1fR_dZsP9h3OX6Lh5EBqbUJjiLuCE_AOJtaCDRPCkwGUxQMKdFUs-Vy6stn6RSGoIYltpnH5uO31tM-VDYGaQRi1DIVY4Rl-itF6NP837VgxjE-NvSoH7FpHZdOthyZp5F22Eg==)

@@ -1,54 +1,54 @@
-# Техническая спецификация Skill OS (v1 — без встроенного LLM API)
+# Техническая спецификация Skill OS (v1: GitHub Pages + Private Gist, без LLM API)
 
 ## 1. Назначение и рамки v1
-**Skill OS** — закрытый персональный интерактивный учебник-тренажёр (1 пользователь, но со схемой БД «на вырост») для работы с MacBook и телефона.
+**Skill OS** — персональный интерактивный учебник-тренажёр (MacBook + iPhone) с нулевой стоимостью хостинга, без серверного бэкенда и без встроенного LLM API.
 
 ### Входит в v1
-- Закрытый вход (логин + пароль внутри приложения, 1 сид-аккаунт, `HttpOnly` cookie на 30 дней — без Magic Link и OAuth, которые ломают Standalone PWA на iOS).
-- Адаптивный интерфейс в формате **PWA** (`manifest.json` + иконка, без агрессивного кэширования JS в Service Worker).
-- **Синхронизация прогресса MacBook ↔ телефон** через лёгкую БД (Postgres).
-- **Интерактивные форматы без ИИ-бэкенда:**
-  - Карта курса и перекрёстные ссылки между модулями;
-  - Структурированная теория (формат Worked Examples);
-  - 2-таповые кейсы на телефоне (Тап 1: выбор решения → Тап 2: выбор аргумента/риска → мгновенный эталонный разбор);
-  - Задачи с проверяемым ответом (цифры, логические ошибки);
-  - Полевые заметки (`field_logs`) — фиксация реальных наблюдений и действий в жизни;
-  - Кнопка **«Скопировать / скачать пакет для ИИ-чата»** (1 клик → готовый промпт с теорией, кейсом и правилами для внешнего умного чата).
+- Статический веб-сайт на **GitHub Pages** (автодеплой через GitHub Actions при пуше в `main`, в `vite.config.ts` зафиксирован `base: '/<repo>/'`).
+- Адаптивный **PWA**-клиент (`manifest.json` + иконка). Service Worker кэширует App Shell (Vite-ассеты с хэшами) и `/content/` по стратегии `StaleWhileRevalidate`/`NetworkFirst`, чтобы приложение открывалось в метро без сети, но быстро обновлялось после `git push`.
+- **Синхронизация прогресса MacBook ↔ iPhone через 1 приватный GitHub Gist:**
+  - **Безопасность токена:** используется **Fine-grained PAT** со сроком действия и правами строго **только `Gists: Read and write`** (без доступа к репозиториям). Токен **никогда не хранится в коде** — вводится 1 раз в окне настроек (на iPhone — строго **уже внутри установленной PWA**, т.к. её `localStorage` изолирован от Safari!).
+  - **Защита от XSS:** строгий `<meta http-equiv="Content-Security-Policy">` (`connect-src 'self' https://api.github.com`) и полный запрет `dangerouslySetInnerHTML`.
+  - **Привязка второго устройства и протокол без потерь (ETag + Merge):** хранится явный `gist_id` (при первом входе на втором устройстве — автопоиск по `description` или ввод `gist_id` вручную). Перед каждым `PATCH /gists/:id` выполняется цикл: `GET (If-None-Match: ETag)` → `Zod.safeParse` → `merge(remote, local)` → `PATCH`.
+  - **Merge-правило:** `user_progress` сливается по наибольшему `updated_at` каждого `unit_id`; `field_logs` и `case_attempts` объединяются по уникальному `id` (union). Чтобы JSON не превысил лимит 1 МБ GitHub API (`truncated: true`), `case_attempts` хранит последние 500 записей (или ротируется), а полная история при необходимости выгружается вручную.
+  - **Отказоустойчивость в РФ и метро:** все запросы с `AbortController` (таймаут 8–10 с), очередь повторов с exponential backoff + jitter, остановка очереди и явный баннер при `401/403/404`. В UI всегда виден индикатор статуса (`Synced / Pending / Offline / Error`).
+  - **Страховка:** кнопка «Экспорт / Импорт JSON-бэкапа» (защита от 7-дневной очистки `localStorage` в iOS Safari при долгом простое).
+- **Интерактивные форматы без LLM API:** 6 паттернов из `docs/PEDAGOGY_UX_SYSTEM.md` + программная сборка «Пакета для ИИ-чата» в 1 клик.
 
 ### Жёстко НЕ входит в v1 (Anti-Scope)
-- Встроенный LLM API, серверные прокси к OpenAI/Anthropic/OpenRouter, биллинг токенов.
-- Публичная регистрация, подписки, социальные функции.
-- Админ-панель (весь контент лежит в Git в `/content/modules/`).
+- Серверный бэкенд, Postgres, платный PaaS, встроенный LLM API.
+- Публичная регистрация для других пользователей (при открытии курса наружу в v2 потребуется переезд на свой бэкенд/БД).
+- Многоходовые ролевые чат-симуляции внутри сайта (вынесены во внешний умный чат).
 
 ---
 
 ## 2. Целевой стек v1 (единый для всех чатов)
-- **Фреймворк:** Next.js (App Router, TypeScript) + Tailwind CSS.
-- **База данных:** PostgreSQL (через управляемый российский PaaS с автодеплоем из GitHub и авто-HTTPS для PWA, чтобы сайт стабильно открывался с телефона в РФ без VPN).
-- **ORM / Валидация:** **Drizzle ORM** + **Zod** для валидации всех JSON-файлов контента на этапе `npm run build`.
-- **Хостинг (целевой профиль):** управляемый российский PaaS с автодеплоем из GitHub, управляемым Postgres и авто-HTTPS для PWA (конкретный провайдер фиксируется тестом доступности с мобильного в РФ перед стартом кода).
-- **Мобильный UX (iOS Safari):** обязательны `100dvh`, `env(safe-area-inset-bottom)`, `font-size >= 16px` в полях ввода, сохранение черновиков заметок в `localStorage` до `200 OK`.
+- **Сборка и фронтенд:** Vite (`base: '/<repo>/'`) + React + TypeScript + Tailwind CSS.
+- **Роутинг на GitHub Pages:** `HashRouter` (чтобы обновление страницы на GitHub Pages никогда не давало `404`).
+- **Валидация контента:** **Zod** — проверка всех JSON-файлов в `/content/` на этапе `npm run build` и валидация JSON при чтении из Gist.
+- **Дизайн-система:** будет зафиксирована в корневом `DESIGN.md` **после** выбора визуальных ориентиров из `docs/DESIGN_REFERENCES.md`.
+- **Мобильный UX (iOS Safari):** `100dvh`, `env(safe-area-inset-bottom)`, `font-size >= 16px` в полях ввода, отсутствие обязательного длинного ввода текста в дороге.
 
 ---
 
-## 3. Минимальная схема БД (Postgres)
-Вся работа с БД идёт строго через серверные обработчики с фильтрацией `WHERE user_id = session.userId`:
-- `users` (`id`, `login`, `password_hash`, `created_at`)
-- `user_progress` (`id`, `user_id`, `unit_id`, `status`, `mastery_score`, `chat_insight` *(опц. 1 строка после внешнего чата)*, `next_review_at`, `updated_at`)
-- `case_attempts` (`id`, `user_id`, `unit_id`, `selected_option`, `selected_reason`, `is_correct`, `created_at`)
-- `field_logs` (`id`, `user_id`, `module_id`, `context_tag`, `action_note`, `real_outcome`, `created_at`)
+## 3. Структура состояния для синхронизации (JSON в Private Gist)
+- `schema_version`: версия формата файла прогресса.
+- `user_progress`: словарь `{ [unit_id]: { status, mastery_score, chat_insight?, next_review_at, updated_at } }`.
+- `case_attempts`: массив последних 500 попыток `{ id, unit_id, selected_option, selected_reason, is_correct, created_at }`.
+- `field_logs`: массив `{ id, module_id, block_id, context_tag, action_note, real_outcome, created_at }`.
+- `sync_queue` и `gist_etag`: локальная очередь неотправленных изменений и последний ETag (хранятся только в `localStorage` конкретного устройства).
 
 ---
 
 ## 4. Формат контента в Git (`/content/modules/<module_slug>/`)
-Каждый файл в `/content/` — это либо **тема-юнит (`topic`)**, либо **полевая миссия блока (`field_mission`, 1 на блок)**, валидируемые через Zod при сборке:
-- `id`, `module_id`, `block_id`, `order`, `title`
+Каждый `.json`-файл — либо **тема-юнит (`topic`)**, либо **полевая миссия блока (`field_mission`, 1 на блок)**, валидируемые через Zod:
+- `id`, `module_id`, `block_id`, `order`, `title`, `tier` (`core | deep`)
 - `kind`: `topic | field_mission`
+- `depends_on`: массив `unit_id` (строгая последовательность)
 - `device_fit`: `mobile_quick | desktop_deep | both`
 - `layer`: `core` (вечный фундамент) | `ephemeral` (обновляемый слой)
-- `cross_refs`: массив `unit_id` из других модулей (для графа связей)
 - `steps` *(для `kind: topic`)*:
-  - `worked_example`: разбор мышления эксперта + `gold_example` (реальный рыночный исход + первоисточник);
-  - `two_tap_case`: вариант решения + выбор аргумента/риска (или `logic_drill` для задач с цифрами);
-  - `retrieval_card`: 1-минутный микро-сценарий для повторения;
-  - `chat_role`: `AI Tutor | AI Coach | AI Simulator | AI Student` (сам **Пакет для ИИ-чата** собирается программно из единого шаблона и полей `worked_example` + `gold_example`, без дублирования текста).
+  - `worked_example`: разбор мышления эксперта + `gold_example` (`evidence_type`, реальный рыночный исход, первоисточник);
+  - `interactive_widget`: тип из `P1..P4` + данные виджета;
+  - `retrieval_card`: 1-минутный микро-сценарий (макс. 2 карточки/день);
+  - `chat_role`: `AI Tutor | AI Coach | AI Simulator | AI Student` (Пакет для ИИ-чата собирается программно из единого шаблона и полей юнита).
