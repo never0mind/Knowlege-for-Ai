@@ -1,25 +1,22 @@
 # STATE.md — Текущий статус и журнал решений Skill OS
 
 **Последнее обновление:** 26 декабря 2026
-**Текущая фаза:** Завершение UX-проектирования, методики и выбора дизайн-референсов (до `DESIGN.md` и кода).
+**Текущая фаза:** Проектирование завершено (созданы `DESIGN.md`, экспериментальная UX-методика, программа М1, спецификация под GitHub Pages + Private Gist). Готово к переходу к сборке или наполнению первых юнитов.
 
 ## Что уже готово
-- Инициализирован Git-репозиторий в `Knowlege_for_Ai-Inception/`.
-- `docs/PEDAGOGY_UX_SYSTEM.md` — научная UX-методика для всех 5 модулей (6 паттернов `P1–P6`, матрица виджетов, редстандарт `ru-native`).
-- `docs/MODULE_1_STRATEGY_MARKETING_PSYCH.md` — проверенная «золотая середина» пилота М1 (порог входа М0 с 5 понятиями + 16 тем с *7 Powers*, *Playing to Win*, *CEPs*, *Monetizing Innovation*, *Атрибуцией/MMM* + 4 полевые миссии).
-- `docs/DESIGN_REFERENCES.md` — 6 живых референсов дизайна и Anti-AI-Slop правила.
-- `docs/SPEC.md` и `AGENTS.md` обновлены под статический хостинг **GitHub Pages + Private Gist Sync (Offline-first)**.
+- `DESIGN.md` — финальный дизайн-контракт (*Warm Paper* + *Warm Ink*, `Literata + Golos Text + IBM Plex Mono`, Anti-AI-Slop).
+- `docs/PEDAGOGY_UX_SYSTEM.md` — 100% самодостаточная методика на базе экспериментальной когнитивной науки (*Productive Failure*, *Analogical Encoding*, *Interleaving*, *Testing Effect*, *Far Transfer*) + редстандарт `ru-native`.
+- `docs/MODULE_1_STRATEGY_MARKETING_PSYCH.md` — сбалансированный М1 (М0 из 6 понятий + 16 тем с DMU и Retention→GTM + 4 Смешанных экзамена блоков + 4 бонусные миссии).
+- `docs/SPEC.md` и `AGENTS.md` — статический стек GitHub Pages + Private Gist Sync (Offline-first, ETag-merge, CSP, self-hosted шрифты).
 
 ## Что дальше (следующие шаги)
-1. Выбрать 1–2 визуальных референса из `docs/DESIGN_REFERENCES.md` и создать `DESIGN.md`.
-2. Собрать первые 5–6 эталонных юнитов (М0 + начало Блока A М1) в `/content/modules/01-strategy-marketing-psych/`.
-3. Поднять минимальный статический скелет (Vite + React + TS + GitHub Pages + Private Gist Sync) под `DESIGN.md`.
+1. Финальный двойной аудит субагентами (педагогика + дизайн/спека) и коммит.
+2. Выбор точки старта реализации: (а) подъём минимального веб-скелета Vite + React + Gist Sync под `DESIGN.md` на 2 тестовых юнитах, или (б) наполнение первых 5–6 JSON-юнитов М0 и Блока A.
 
 ## Журнал ключевых решений (Decision Log)
-- **2026-12-26 — Выбор хостинга v1: GitHub Pages + Private Gist Sync:** после отказа от встроенного LLM API серверный бэкенд и Postgres в v1 не нужны. Выбран бесплатный статический деплой на GitHub Pages с синхронизацией прогресса через 1 приватный Gist (Fine-grained PAT только с правом Gists в `localStorage` PWA, `GET If-None-Match: ETag -> Zod -> merge -> PATCH`, offline-first очередь и экспорт JSON).
-- **2026-12-26 — Итоги двойного аудита (программа + статика/дизайн):**
-  - *Технический контур:* разрешено противоречие SW (кэш App Shell + `/content/` для метро), добавлены ETag-merge для `case_attempts`, ротация >500 записей, CSP, `base` для Vite и примерка референсов на 3 экрана (добавлен тренажёрно-мобильный ориентир Execute Program / Things 3).
-  - *Методика и М1:* в М0 добавлены *CAC Payback* и *контрольная группа / корреляция ≠ причинность* (+ 5-мин тест-пропуск для ВШЭ); починены зависимости Ядро/Глубокий в Миссиях B/C и Т16; «фейковые конструкторы» без LLM заменены на честные `P1–P4` механики.
-- **2026-12-26 — Отказ от «просто как Duolingo» в пользу Explorable UX:** для нечётких бизнес-навыков зафиксированы 6 доказательных паттернов (`P1–P6` в духе Brilliant, Growth.Design и Explorable Explanations) + редстандарт `ru-native` против AI-текстов.
-- **2026-12-26 — Закрепление «золотой середины» М1 и порога входа М0:** в М1 добавлены *Playing to Win*, *7 Powers*, *Category Entry Points*, *Monetizing Innovation (WTP)* и *Инкрементальность/MMM*; добавлен явный 25-минутный вход М0.
-- **2026-12-25 — Отказ от LLM API внутри сайта и откладывание P-stack:** диалоги вынесены во внешний чат; из P-stack взяты только базовые принципы верификации в `AGENTS.md`.
+- **2026-12-26 — Самодостаточность без обязательного ИИ-чата + экспериментальная педагогика:** курс переведён на 5-ступенчатый поток (*Productive Failure → Глубокая теория с Analogical Encoding → Практика P1–P4 → Far Transfer → Retrieval & Смешанный экзамен блока*). Внешний ИИ-чат стал опциональным бонусом.
+- **2026-12-26 — Фиксация стиля в `DESIGN.md`:** выбран редакционный премиум Stripe Press (светлый *Warm Paper* + тёплый тёмный *Warm Ink* без холодного неона) + тактильный интерактив Brilliant / Execute Program.
+- **2026-12-26 — Выбор хостинга v1: GitHub Pages + Private Gist Sync:** бесплатный статический деплой, offline-first синхронизация с ETag-merge и Fine-grained PAT.
+- **2026-12-26 — Итоги финального двойного аудита (`DESIGN.md` + экспериментальная педагогика):**
+  - *Дизайн и спека:* поправлены контрасты WCAG AA (`--accent-warn`, `--text-muted`, `--text-on-accent`), добавлены мобильные правила `375px` для Slider/Bug Hunt/Branching, учтён ответ `304 Not Modified` в ETag-синке, добавлен `style-src` в CSP и унифицированы схемы `block_exam` / `field_mission` и универсальный `case_attempts`.
+  - *Педагогика:* откалиброван Этап 1 (`<= 2–3` переменных, 0 новых терминов + явный разбор прогноза в Этапе 2), добавлен выбор уверенности (`confidence: 1|2|3` для Hypercorrection Effect), изоморфный второй кейс при ошибке в Этапе 4, вопрос на структурное сходство в *Analogical Encoding*, квота повторений поднята до 4–5/день и уточнён тайминг (20–25 мин).
