@@ -68,3 +68,45 @@ textarea,
 select {
   font-size: 16px;
 }
+
+/* Touch-friendly range slider thumb (>= 44x44px hit area on iOS Safari) */
+input[type='range'].skill-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 44px;
+  background: transparent;
+  touch-action: pan-y;
+}
+
+input[type='range'].skill-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--border-hairline);
+}
+
+input[type='range'].skill-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  cursor: pointer;
+}
+
+input[type='range'].skill-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--border-hairline);
+}
+
+input[type='range'].skill-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  cursor: pointer;
+}
