@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Moon, SlidersHorizontal, Sun } from 'lucide-react';
 import {
   type AccentChoice,
+  type BodyWeight,
   type FontPreset,
   type PaletteChoice,
   useAppearance,
@@ -28,20 +29,26 @@ const ACCENT_OPTIONS: Array<{ value: AccentChoice; label: string; swatch: string
 ];
 
 const FONT_OPTIONS: Array<{ value: FontPreset; label: string }> = [
-  { value: 'clean-inter', label: 'Inter + цитаты' },
-  { value: 'editorial-serif', label: 'Source Serif + Inter' },
-  { value: 'soft-onest', label: 'Onest + цитаты' },
+  { value: 'source-sans-3', label: 'Source Sans 3' },
+  { value: 'ibm-plex-sans', label: 'IBM Plex Sans' },
+  { value: 'manrope', label: 'Manrope' },
+  { value: 'pt-sans', label: 'PT Sans' },
+  { value: 'source-serif-text', label: 'Source Serif 4 (книга)' },
 ];
+
+const WEIGHT_OPTIONS: BodyWeight[] = [400, 430, 460, 500];
 
 export function Header() {
   const {
     palette,
     accent,
     fontPreset,
+    bodyWeight,
     isLight,
     setPalette,
     setAccent,
     setFontPreset,
+    setBodyWeight,
     toggleDayNight,
   } = useAppearance();
   const location = useLocation();
@@ -146,7 +153,7 @@ export function Header() {
             <div
               role="dialog"
               aria-label="Настройки фона и шрифта"
-              className="absolute right-0 top-[calc(100%+8px)] z-50 w-[290px] max-w-[calc(100vw-2rem)] space-y-4 rounded-lg border p-4"
+              className="absolute right-0 top-[calc(100%+8px)] z-50 w-[300px] max-w-[calc(100vw-2rem)] space-y-4 rounded-lg border p-4"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-hairline)',
@@ -228,7 +235,7 @@ export function Header() {
                   className="font-mono-num text-xs uppercase tracking-wider"
                   style={{ color: 'var(--text-muted)' }}
                 >
-                  Шрифт
+                  Шрифт абзацев
                 </p>
                 <div className="mt-2 space-y-1.5">
                   {FONT_OPTIONS.map((opt) => {
@@ -249,6 +256,35 @@ export function Header() {
                         {active && (
                           <span style={{ color: 'var(--accent-primary)' }}>Выбрано</span>
                         )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <p
+                  className="font-mono-num text-xs uppercase tracking-wider"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Жирность текста
+                </p>
+                <div className="mt-2 grid grid-cols-4 gap-1.5">
+                  {WEIGHT_OPTIONS.map((w) => {
+                    const active = bodyWeight === w;
+                    return (
+                      <button
+                        key={w}
+                        type="button"
+                        onClick={() => setBodyWeight(w)}
+                        className="font-mono-num min-h-[44px] rounded-md border text-xs font-medium"
+                        style={{
+                          backgroundColor: active ? 'var(--bg-subtle)' : 'var(--bg-canvas)',
+                          borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                          color: active ? 'var(--accent-primary)' : 'var(--text-primary)',
+                        }}
+                      >
+                        {w}
                       </button>
                     );
                   })}

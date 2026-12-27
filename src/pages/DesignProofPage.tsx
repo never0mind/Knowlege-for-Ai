@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import { CheckCircle2, RefreshCw, WifiOff } from 'lucide-react';
+import { Check, CheckCircle2, Copy, RefreshCw, WifiOff } from 'lucide-react';
 import {
   type AccentChoice,
+  type BodyLineHeight,
+  type BodySize,
+  type BodyWeight,
   type FontPreset,
+  type FontSmoothing,
   type PaletteChoice,
   useAppearance,
 } from '@/hooks/useAppearance';
@@ -19,7 +23,7 @@ const SAMPLE_METRICS = [
   { metric: 'Валовая маржа', before: '42.0%', after: '48.5%', delta: '+6.5 п.п.' },
   { metric: 'CAC Payback', before: '9.4 мес.', after: '5.2 мес.', delta: '-4.2 мес.' },
   { metric: 'LTV / CAC', before: '2.1x', after: '3.8x', delta: '+1.7x' },
-  { metric: 'Доля органики', before: '18%', after: '29%', delta: '+11 п.п.' },
+  { metric: 'Оборот (выручка)', before: '1 087 400 ₽', after: '1 640 200 ₽', delta: '+552 800 ₽' },
 ];
 
 const STATUS_BADGES = [
@@ -41,23 +45,54 @@ const ACCENTS: Array<{ value: AccentChoice; label: string }> = [
   { value: 'terracotta', label: 'Тёплая терракота' },
 ];
 
-const FONTS: Array<{ value: FontPreset; label: string }> = [
-  { value: 'clean-inter', label: 'Inter + цитаты Source Serif' },
-  { value: 'editorial-serif', label: 'Source Serif + Inter' },
-  { value: 'soft-onest', label: 'Onest + цитаты Source Serif' },
+const FONTS: Array<{ value: FontPreset; label: string; note: string }> = [
+  { value: 'source-sans-3', label: 'Source Sans 3', note: 'родная пара Adobe к Source Serif 4' },
+  { value: 'ibm-plex-sans', label: 'IBM Plex Sans', note: 'чёткий аналитический характер' },
+  { value: 'manrope', label: 'Manrope', note: 'плотная современная кириллица' },
+  { value: 'pt-sans', label: 'PT Sans', note: 'русская классика ПараТайп' },
+  { value: 'source-serif-text', label: 'Source Serif 4 (книга)', note: 'как на stripe.press' },
+];
+
+const WEIGHTS: BodyWeight[] = [400, 430, 460, 500];
+const SIZES: BodySize[] = [16, 17, 18];
+const LINE_HEIGHTS: BodyLineHeight[] = [1.55, 1.65, 1.75];
+const SMOOTHING_OPTIONS: Array<{ value: FontSmoothing; label: string }> = [
+  { value: 'auto', label: 'Плотнее (auto)' },
+  { value: 'antialiased', label: 'Тоньше (antialiased)' },
 ];
 
 export function DesignProofPage() {
   const [apiCheck, setApiCheck] = useState<ApiCheckState>({ status: 'idle' });
   const [noteInput, setNoteInput] = useState('');
+  const [copiedConfig, setCopiedConfig] = useState(false);
+
   const {
     palette,
     accent,
     fontPreset,
+    bodyWeight,
+    bodySize,
+    bodyLineHeight,
+    smoothing,
     setPalette,
     setAccent,
     setFontPreset,
+    setBodyWeight,
+    setBodySize,
+    setBodyLineHeight,
+    setSmoothing,
   } = useAppearance();
+
+  async function handleCopyChoice() {
+    const summary = `Фон: ${palette} | Акцент: ${accent} | Шрифт: ${fontPreset} | Вес: ${bodyWeight} | Кегль: ${bodySize}px | Интервал: ${bodyLineHeight} | Рендер: ${smoothing}`;
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopiedConfig(true);
+      window.setTimeout(() => setCopiedConfig(false), 2500);
+    } catch {
+      // Ignore clipboard failure
+    }
+  }
 
   async function runGithubApiCheck() {
     setApiCheck({ status: 'loading' });
@@ -110,13 +145,13 @@ export function DesignProofPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-[960px] flex-1 px-4 py-8 sm:py-12">
+    <main className="mx-auto w-full max-w-[960px] flex-1 px-4 py-8 sm:py-10">
       <article className="mx-auto max-w-[720px]">
         <p
           className="font-mono-num text-xs uppercase tracking-wider"
           style={{ color: 'var(--text-muted)' }}
         >
-          Лаборатория палитр и шрифтов (D1, D2, D3)
+          Лаборатория типографики и палитр · настройки применяются ко всему сайту
         </p>
 
         <h1
@@ -126,87 +161,97 @@ export function DesignProofPage() {
           Почему выручка растёт, а компания теряет деньги на каждом заказе
         </h1>
 
-        <p
-          className="prose-measure mt-4 text-base sm:text-lg"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          Образец вёрстки для сравнения фонов и шрифтовых пар в реальном времени.
-          Цифры в таблицах выровнены через табличные цифры основного шрифта, а
-          моноширинный JetBrains Mono используется только в формулах.
-        </p>
-
-        {/* Live Appearance Lab */}
+        {/* Live Appearance & Typography Studio */}
         <section
-          className="mt-6 space-y-4 rounded-lg border p-5"
+          className="mt-6 space-y-5 rounded-lg border p-5"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-hairline)',
           }}
         >
-          <h2
-            className="text-lg font-semibold"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            Быстрое сравнение фона, акцента и шрифтов
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2
+              className="text-lg font-semibold"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              Кастомизация в реальном времени
+            </h2>
+            <button
+              type="button"
+              onClick={handleCopyChoice}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3 text-xs font-medium"
+              style={{
+                borderColor: copiedConfig ? 'var(--accent-success)' : 'var(--border-hairline)',
+                backgroundColor: 'var(--bg-subtle)',
+                color: copiedConfig ? 'var(--accent-success)' : 'var(--text-primary)',
+              }}
+            >
+              {copiedConfig ? <Check size={14} /> : <Copy size={14} />}
+              <span>{copiedConfig ? 'Конфиг скопирован' : 'Скопировать мой выбор'}</span>
+            </button>
+          </div>
 
-          <div>
-            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-              Задний фон
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {PALETTES.map((p) => {
-                const active = palette === p.value;
-                return (
-                  <button
-                    key={p.value}
-                    type="button"
-                    onClick={() => setPalette(p.value)}
-                    className="min-h-[44px] rounded-md border px-3 text-xs font-medium"
-                    style={{
-                      backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
-                      color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
-                      borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
-                    }}
-                  >
-                    {p.label}
-                  </button>
-                );
-              })}
+          {/* Background & Accent */}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                Задний фон
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {PALETTES.map((p) => {
+                  const active = palette === p.value;
+                  return (
+                    <button
+                      key={p.value}
+                      type="button"
+                      onClick={() => setPalette(p.value)}
+                      className="min-h-[44px] rounded-md border px-3 text-xs font-medium"
+                      style={{
+                        backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
+                        color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
+                        borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                      }}
+                    >
+                      {p.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                Акцент
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {ACCENTS.map((a) => {
+                  const active = accent === a.value;
+                  return (
+                    <button
+                      key={a.value}
+                      type="button"
+                      onClick={() => setAccent(a.value)}
+                      className="min-h-[44px] rounded-md border px-3 text-xs font-medium"
+                      style={{
+                        backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
+                        color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
+                        borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                      }}
+                    >
+                      {a.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
+          {/* 5 Paragraph Font Presets */}
           <div>
             <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-              Акцент кнопок и выделений
+              Шрифт абзацев (к заголовкам Source Serif 4)
             </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {ACCENTS.map((a) => {
-                const active = accent === a.value;
-                return (
-                  <button
-                    key={a.value}
-                    type="button"
-                    onClick={() => setAccent(a.value)}
-                    className="min-h-[44px] rounded-md border px-3 text-xs font-medium"
-                    style={{
-                      backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
-                      color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
-                      borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
-                    }}
-                  >
-                    {a.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div>
-            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-              Пресет шрифтов
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {FONTS.map((f) => {
                 const active = fontPreset === f.value;
                 return (
@@ -214,49 +259,161 @@ export function DesignProofPage() {
                     key={f.value}
                     type="button"
                     onClick={() => setFontPreset(f.value)}
-                    className="min-h-[44px] rounded-md border px-3 text-xs font-medium"
+                    className="flex min-h-[44px] flex-col items-start justify-center rounded-md border px-3 py-2 text-left"
                     style={{
-                      backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
-                      color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
+                      backgroundColor: active ? 'var(--bg-subtle)' : 'var(--bg-canvas)',
                       borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                      color: 'var(--text-primary)',
                     }}
                   >
-                    {f.label}
+                    <span className="text-sm font-semibold">{f.label}</span>
+                    <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                      {f.note}
+                    </span>
                   </button>
                 );
               })}
             </div>
           </div>
+
+          {/* Weight, Size, Line Height, Mac Smoothing */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                Жирность текста
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {WEIGHTS.map((w) => {
+                  const active = bodyWeight === w;
+                  return (
+                    <button
+                      key={w}
+                      type="button"
+                      onClick={() => setBodyWeight(w)}
+                      className="font-mono-num min-h-[44px] rounded-md border px-2.5 text-xs font-medium"
+                      style={{
+                        backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
+                        color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
+                        borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                      }}
+                    >
+                      {w}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                Кегль (размер)
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {SIZES.map((sz) => {
+                  const active = bodySize === sz;
+                  return (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => setBodySize(sz)}
+                      className="font-mono-num min-h-[44px] rounded-md border px-2.5 text-xs font-medium"
+                      style={{
+                        backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
+                        color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
+                        borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                      }}
+                    >
+                      {sz}px
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                Межстрочный
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {LINE_HEIGHTS.map((lh) => {
+                  const active = bodyLineHeight === lh;
+                  return (
+                    <button
+                      key={lh}
+                      type="button"
+                      onClick={() => setBodyLineHeight(lh)}
+                      className="font-mono-num min-h-[44px] rounded-md border px-2.5 text-xs font-medium"
+                      style={{
+                        backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
+                        color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
+                        borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                      }}
+                    >
+                      {lh}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                Рендер на Mac
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {SMOOTHING_OPTIONS.map((opt) => {
+                  const active = smoothing === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setSmoothing(opt.value)}
+                      className="min-h-[44px] rounded-md border px-2.5 text-xs font-medium"
+                      style={{
+                        backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
+                        color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
+                        borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+            Подсказка: значения 430 и 460 плавно работают на переменных шрифтах
+            (Source Sans 3, Manrope, Source Serif 4). Статичные IBM Plex Sans и
+            PT Sans используют ближайшие 400 / 500 / 700.
+          </p>
         </section>
 
+        {/* Test 1: Real Editorial Paragraph + Bold Emphasis + Quote */}
         <section className="mt-8 space-y-4">
-          <h2
-            className="text-2xl font-semibold"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            Проверка ритма чтения, формулы и цитаты
+          <p className="font-mono-num text-xs uppercase tracking-wider" style={{ color: 'var(--accent-info)' }}>
+            Тест 1 · Пятно абзаца, акценты и цитата
+          </p>
+          <h2 className="text-2xl font-semibold" style={{ color: 'var(--text-primary)' }}>
+            Иллюзия масштаба на маркетплейсах
           </h2>
           <p className="prose-measure" style={{ color: 'var(--text-primary)' }}>
-            Когда маркетплейс снижает процент выкупа с 75% до 38%, прямая
-            доставка в обе стороны съедает маржу даже при высокой наценке.
-            Проблема кроется не в объёме продаж, а в экономике возвратной
-            логистики на каждую отгруженную единицу.
+            Когда маркетплейс снижает процент выкупа с 75% до 38%, обратная
+            логистика съедает маржу даже при высокой наценке.{' '}
+            <strong className="font-semibold">
+              Проблема кроется не в объёме продаж, а в экономике возвратов на
+              каждую оплаченную единицу:
+            </strong>{' '}
+            бизнес масштабирует убыток, глядя только на растущую выручку в
+            кабинете.
           </p>
-
-          <div
-            className="rounded-lg border p-4"
-            style={{
-              backgroundColor: 'var(--bg-subtle)',
-              borderColor: 'var(--border-hairline)',
-            }}
-          >
-            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-              Формула (JetBrains Mono)
-            </p>
-            <p className="font-formula mt-1.5 text-sm sm:text-base" style={{ color: 'var(--text-primary)' }}>
-              Gross Margin % = (Net Price - COGS - Commission - Effective Logistics) / Net Price * 100%
-            </p>
-          </div>
+          <p className="prose-measure" style={{ color: 'var(--text-secondary)' }}>
+            Чтобы увидеть реальную картину, сначала пересчитайте стоимость
+            логистики на один фактический выкуп. После этого проверьте, какой
+            процент заказов оставляет положительный вклад в покрытие постоянных
+            расходов офиса и команды.
+          </p>
 
           <blockquote
             className="rounded-r-md border-l-2 px-4 py-3 text-sm"
@@ -276,14 +433,56 @@ export function DesignProofPage() {
           </blockquote>
         </section>
 
-        <section className="mt-8">
-          <h3
-            className="text-lg font-semibold"
-            style={{ color: 'var(--text-primary)' }}
+        {/* Test 2 & 3: Cyrillic Stress-Tests */}
+        <section
+          className="mt-8 space-y-4 rounded-lg border p-5"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--border-hairline)',
+          }}
+        >
+          <div>
+            <p className="font-mono-num text-xs uppercase tracking-wider" style={{ color: 'var(--accent-info)' }}>
+              Тест 2 · Эффект «забора» (ш, щ, и, л, п, т)
+            </p>
+            <p className="prose-measure mt-2" style={{ color: 'var(--text-primary)' }}>
+              Лишившись тишины, шишки и щипцы дышащего производства быстро снизили
+              ритмичность линий и лишили штат чёткого ритма.
+            </p>
+          </div>
+
+          <div className="border-t pt-4" style={{ borderColor: 'var(--border-hairline)' }}>
+            <p className="font-mono-num text-xs uppercase tracking-wider" style={{ color: 'var(--accent-info)' }}>
+              Тест 3 · Ловушки кириллицы (д, ж, к, л, ф, щ, ё, б и похожие символы)
+            </p>
+            <p className="prose-measure mt-2" style={{ color: 'var(--text-primary)' }}>
+              Джедай фыркнул: жёсткий клён, бдительный взгляд, щёлочь и мягкий
+              объём. Сверка похожих символов: З3, О0, lI1, гтп, длб.
+            </p>
+          </div>
+        </section>
+
+        {/* Test 4: Formula & Statuses */}
+        <section className="mt-8 space-y-4">
+          <p className="font-mono-num text-xs uppercase tracking-wider" style={{ color: 'var(--accent-info)' }}>
+            Тест 4 · Формула (JetBrains Mono), статусы и таблица с цифрами
+          </p>
+          <div
+            className="rounded-lg border p-4"
+            style={{
+              backgroundColor: 'var(--bg-subtle)',
+              borderColor: 'var(--border-hairline)',
+            }}
           >
-            Статусы тем и семантические акценты
-          </h3>
-          <div className="mt-3 flex flex-wrap gap-2">
+            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              Формула (JetBrains Mono)
+            </p>
+            <p className="font-formula mt-1.5 text-sm sm:text-base" style={{ color: 'var(--text-primary)' }}>
+              Gross Margin % = (Net Price - COGS - Commission - Effective Logistics) / Net Price * 100%
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
             {STATUS_BADGES.map((badge) => (
               <span
                 key={badge.label}
@@ -312,7 +511,7 @@ export function DesignProofPage() {
       </article>
 
       {/* Breakout table container: max 960px */}
-      <section className="mt-10">
+      <section className="mt-6">
         <div
           className="overflow-x-auto rounded-lg border"
           style={{

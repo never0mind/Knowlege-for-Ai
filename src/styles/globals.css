@@ -1,26 +1,39 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+:root {
+  --font-heading: 'Source Serif 4 Variable', Georgia, serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --body-weight: 430;
+  --body-size: 17px;
+  --body-lh: 1.65;
+}
+
 :root,
-[data-font-preset='clean-inter'] {
-  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Source Serif 4', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+[data-font-preset='source-sans-3'] {
+  --font-body: 'Source Sans 3 Variable', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Source Sans 3 Variable', system-ui, -apple-system, sans-serif;
 }
 
-[data-font-preset='editorial-serif'] {
-  --font-heading: 'Source Serif 4', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Source Serif 4', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+[data-font-preset='ibm-plex-sans'] {
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-ui: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
 }
 
-[data-font-preset='soft-onest'] {
-  --font-heading: 'Onest', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Onest', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Source Serif 4', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+[data-font-preset='manrope'] {
+  --font-body: 'Manrope Variable', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Manrope Variable', system-ui, -apple-system, sans-serif;
+}
+
+[data-font-preset='pt-sans'] {
+  --font-body: 'PT Sans', system-ui, -apple-system, sans-serif;
+  --font-ui: 'PT Sans', system-ui, -apple-system, sans-serif;
+}
+
+[data-font-preset='source-serif-text'] {
+  --font-body: 'Source Serif 4 Variable', Georgia, serif;
+  --font-ui: 'Source Sans 3 Variable', system-ui, -apple-system, sans-serif;
 }
 
 html,
@@ -29,11 +42,19 @@ body {
   padding: 0;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: var(--font-sans);
-  line-height: 1.65;
+  font-family: var(--font-ui);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+[data-smoothing='antialiased'] body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+}
+
+[data-smoothing='auto'] body {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }
 
 #root {
@@ -53,7 +74,15 @@ h3 {
 
 h1,
 h2 {
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+}
+
+.prose-measure {
+  max-width: 66ch;
+  font-family: var(--font-body);
+  font-weight: var(--body-weight);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
 }
 
 .font-editorial {
@@ -66,9 +95,9 @@ h2 {
   font-style: italic;
 }
 
-/* Табличные выровненные цифры в основном sans-шрифте (без консольного моноширинного вида) */
+/* Табличные выровненные цифры в основном UI-шрифте */
 .font-mono-num {
-  font-family: var(--font-sans);
+  font-family: var(--font-ui);
   font-variant-numeric: tabular-nums;
 }
 
@@ -76,10 +105,6 @@ h2 {
 .font-formula {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-}
-
-.prose-measure {
-  max-width: 66ch;
 }
 
 /* Prevent iOS Safari auto-zoom on input focus */
