@@ -2,17 +2,25 @@
 @import "./tokens.css";
 
 :root,
-[data-serif='source-serif-4'] {
+[data-font-preset='clean-inter'] {
+  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-[data-serif='literata'] {
-  --font-serif: 'Literata', Georgia, serif;
+[data-font-preset='editorial-serif'] {
+  --font-heading: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-:root {
-  --font-sans: 'Golos Text', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+[data-font-preset='soft-onest'] {
+  --font-heading: 'Onest', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Onest', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 html,
@@ -37,7 +45,17 @@ body {
 
 h1,
 h2,
-h3,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-optical-sizing: auto;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.025em;
+}
+
 .font-editorial {
   font-family: var(--font-serif);
   font-optical-sizing: auto;
@@ -48,12 +66,14 @@ h3,
   font-style: italic;
 }
 
-h1,
-h2 {
-  letter-spacing: -0.02em;
+/* Табличные выровненные цифры в основном sans-шрифте (без консольного моноширинного вида) */
+.font-mono-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
-.font-mono-num {
+/* Моноширинный шрифт только для математических формул */
+.font-formula {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }

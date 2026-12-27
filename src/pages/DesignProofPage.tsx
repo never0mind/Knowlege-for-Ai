@@ -1,5 +1,11 @@
 import { useState } from 'react';
 import { CheckCircle2, RefreshCw, WifiOff } from 'lucide-react';
+import {
+  type AccentChoice,
+  type FontPreset,
+  type PaletteChoice,
+  useAppearance,
+} from '@/hooks/useAppearance';
 
 interface ApiCheckState {
   status: 'idle' | 'loading' | 'ok' | 'error';
@@ -23,9 +29,35 @@ const STATUS_BADGES = [
   { label: 'Закреплено', bg: 'var(--bg-surface)', fg: 'var(--accent-success)', border: 'var(--accent-success)' },
 ];
 
+const PALETTES: Array<{ value: PaletteChoice; label: string }> = [
+  { value: 'slate', label: 'Сланец (#161D29)' },
+  { value: 'navy', label: 'Синий (#0F172A)' },
+  { value: 'graphite', label: 'Графит (#1C1E22)' },
+  { value: 'paper', label: 'Бумага (#FAF8F4)' },
+];
+
+const ACCENTS: Array<{ value: AccentChoice; label: string }> = [
+  { value: 'cobalt', label: 'Спокойный синий' },
+  { value: 'terracotta', label: 'Тёплая терракота' },
+];
+
+const FONTS: Array<{ value: FontPreset; label: string }> = [
+  { value: 'clean-inter', label: 'Inter + цитаты Source Serif' },
+  { value: 'editorial-serif', label: 'Source Serif + Inter' },
+  { value: 'soft-onest', label: 'Onest + цитаты Source Serif' },
+];
+
 export function DesignProofPage() {
   const [apiCheck, setApiCheck] = useState<ApiCheckState>({ status: 'idle' });
   const [noteInput, setNoteInput] = useState('');
+  const {
+    palette,
+    accent,
+    fontPreset,
+    setPalette,
+    setAccent,
+    setFontPreset,
+  } = useAppearance();
 
   async function runGithubApiCheck() {
     setApiCheck({ status: 'loading' });
@@ -79,17 +111,16 @@ export function DesignProofPage() {
 
   return (
     <main className="mx-auto w-full max-w-[960px] flex-1 px-4 py-8 sm:py-12">
-      {/* Main editorial column: max 720px */}
       <article className="mx-auto max-w-[720px]">
         <p
           className="font-mono-num text-xs uppercase tracking-wider"
           style={{ color: 'var(--text-muted)' }}
         >
-          Этап 1 · Проверка типографики, палитры и сети (D1, D2, D3)
+          Лаборатория палитр и шрифтов (D1, D2, D3)
         </p>
 
         <h1
-          className="mt-2 text-3xl font-bold leading-tight sm:text-4xl"
+          className="mt-2 text-3xl font-semibold leading-tight sm:text-4xl"
           style={{ color: 'var(--text-primary)' }}
         >
           Почему выручка растёт, а компания теряет деньги на каждом заказе
@@ -99,91 +130,111 @@ export function DesignProofPage() {
           className="prose-measure mt-4 text-base sm:text-lg"
           style={{ color: 'var(--text-secondary)' }}
         >
-          Образец редакционной вёрстки в палитрах Warm Paper и Warm Ink. Шрифты
-          Literata, Golos Text и IBM Plex Mono подключены локально без внешних CDN
-          и работают в метро без сети.
+          Образец вёрстки для сравнения фонов и шрифтовых пар в реальном времени.
+          Цифры в таблицах выровнены через табличные цифры основного шрифта, а
+          моноширинный JetBrains Mono используется только в формулах.
         </p>
 
-        <div
-          className="mt-6 rounded-lg border p-5"
+        {/* Live Appearance Lab */}
+        <section
+          className="mt-6 space-y-4 rounded-lg border p-5"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-hairline)',
           }}
         >
           <h2
-            className="text-xl font-semibold"
+            className="text-lg font-semibold"
             style={{ color: 'var(--text-primary)' }}
           >
-            Проверка связи с GitHub API (риск D1)
+            Быстрое сравнение фона, акцента и шрифтов
           </h2>
-          <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Откройте эту страницу с iPhone через мобильную сеть без VPN и
-            нажмите кнопку ниже. Запрос идёт с таймаутом 8 с на{' '}
-            <code className="font-mono-num">api.github.com/rate_limit</code>.
-          </p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={runGithubApiCheck}
-              disabled={apiCheck.status === 'loading'}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-opacity disabled:opacity-60"
-              style={{
-                backgroundColor: 'var(--accent-primary)',
-                color: 'var(--text-on-accent)',
-              }}
-            >
-              <RefreshCw
-                size={16}
-                className={apiCheck.status === 'loading' ? 'animate-spin' : ''}
-                aria-hidden="true"
-              />
-              <span>
-                {apiCheck.status === 'loading'
-                  ? 'Проверяю соединение...'
-                  : 'Проверить api.github.com'}
-              </span>
-            </button>
-
-            {apiCheck.status === 'ok' && (
-              <span
-                className="inline-flex items-center gap-1.5 text-sm font-medium"
-                style={{ color: 'var(--accent-success)' }}
-              >
-                <CheckCircle2 size={16} aria-hidden="true" />
-                <span className="font-mono-num">
-                  HTTP {apiCheck.httpStatus} · {apiCheck.latencyMs} мс
-                  {apiCheck.remaining !== undefined
-                    ? ` · лимит ${apiCheck.remaining}`
-                    : ''}
-                </span>
-              </span>
-            )}
-
-            {apiCheck.status === 'error' && (
-              <span
-                className="inline-flex items-center gap-1.5 text-sm font-medium"
-                style={{ color: 'var(--accent-error)' }}
-              >
-                <WifiOff size={16} aria-hidden="true" />
-                <span>
-                  {apiCheck.message}
-                  {apiCheck.latencyMs !== undefined
-                    ? ` (${apiCheck.latencyMs} мс)`
-                    : ''}
-                </span>
-              </span>
-            )}
+          <div>
+            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              Задний фон
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {PALETTES.map((p) => {
+                const active = palette === p.value;
+                return (
+                  <button
+                    key={p.value}
+                    type="button"
+                    onClick={() => setPalette(p.value)}
+                    className="min-h-[44px] rounded-md border px-3 text-xs font-medium"
+                    style={{
+                      backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
+                      color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
+                      borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                    }}
+                  >
+                    {p.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+
+          <div>
+            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              Акцент кнопок и выделений
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {ACCENTS.map((a) => {
+                const active = accent === a.value;
+                return (
+                  <button
+                    key={a.value}
+                    type="button"
+                    onClick={() => setAccent(a.value)}
+                    className="min-h-[44px] rounded-md border px-3 text-xs font-medium"
+                    style={{
+                      backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
+                      color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
+                      borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                    }}
+                  >
+                    {a.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              Пресет шрифтов
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {FONTS.map((f) => {
+                const active = fontPreset === f.value;
+                return (
+                  <button
+                    key={f.value}
+                    type="button"
+                    onClick={() => setFontPreset(f.value)}
+                    className="min-h-[44px] rounded-md border px-3 text-xs font-medium"
+                    style={{
+                      backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-subtle)',
+                      color: active ? 'var(--text-on-accent)' : 'var(--text-primary)',
+                      borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                    }}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
 
         <section className="mt-8 space-y-4">
           <h2
             className="text-2xl font-semibold"
             style={{ color: 'var(--text-primary)' }}
           >
-            Проверка ритма чтения и контраста (D2)
+            Проверка ритма чтения, формулы и цитаты
           </h2>
           <p className="prose-measure" style={{ color: 'var(--text-primary)' }}>
             Когда маркетплейс снижает процент выкупа с 75% до 38%, прямая
@@ -191,6 +242,22 @@ export function DesignProofPage() {
             Проблема кроется не в объёме продаж, а в экономике возвратной
             логистики на каждую отгруженную единицу.
           </p>
+
+          <div
+            className="rounded-lg border p-4"
+            style={{
+              backgroundColor: 'var(--bg-subtle)',
+              borderColor: 'var(--border-hairline)',
+            }}
+          >
+            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              Формула (JetBrains Mono)
+            </p>
+            <p className="font-formula mt-1.5 text-sm sm:text-base" style={{ color: 'var(--text-primary)' }}>
+              Gross Margin % = (Net Price - COGS - Commission - Effective Logistics) / Net Price * 100%
+            </p>
+          </div>
+
           <blockquote
             className="rounded-r-md border-l-2 px-4 py-3 text-sm"
             style={{
@@ -298,28 +365,103 @@ export function DesignProofPage() {
         </div>
       </section>
 
-      {/* Mobile input ergonomics check */}
-      <section className="mx-auto mt-8 max-w-[720px]">
-        <label
-          htmlFor="ios-zoom-check"
-          className="block text-sm font-medium"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          Проверка поля ввода на iPhone (16px против авто-зума Safari)
-        </label>
-        <input
-          id="ios-zoom-check"
-          type="text"
-          value={noteInput}
-          onChange={(e) => setNoteInput(e.target.value)}
-          placeholder="Короткий инсайт по теме..."
-          className="mt-2 min-h-[44px] w-full rounded-md border px-3 py-2 outline-none"
+      {/* D1 Connectivity Check + Mobile input ergonomics */}
+      <section className="mx-auto mt-8 max-w-[720px] space-y-6">
+        <div
+          className="rounded-lg border p-5"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-hairline)',
-            color: 'var(--text-primary)',
           }}
-        />
+        >
+          <h2
+            className="text-lg font-semibold"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Проверка связи с GitHub API (риск D1)
+          </h2>
+          <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+            Откройте эту страницу с iPhone через мобильную сеть без VPN и
+            нажмите кнопку ниже.
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={runGithubApiCheck}
+              disabled={apiCheck.status === 'loading'}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-opacity disabled:opacity-60"
+              style={{
+                backgroundColor: 'var(--accent-primary)',
+                color: 'var(--text-on-accent)',
+              }}
+            >
+              <RefreshCw
+                size={16}
+                className={apiCheck.status === 'loading' ? 'animate-spin' : ''}
+                aria-hidden="true"
+              />
+              <span>
+                {apiCheck.status === 'loading'
+                  ? 'Проверяю соединение...'
+                  : 'Проверить api.github.com'}
+              </span>
+            </button>
+
+            {apiCheck.status === 'ok' && (
+              <span
+                className="inline-flex items-center gap-1.5 text-sm font-medium"
+                style={{ color: 'var(--accent-success)' }}
+              >
+                <CheckCircle2 size={16} aria-hidden="true" />
+                <span className="font-mono-num">
+                  HTTP {apiCheck.httpStatus} · {apiCheck.latencyMs} мс
+                  {apiCheck.remaining !== undefined
+                    ? ` · лимит ${apiCheck.remaining}`
+                    : ''}
+                </span>
+              </span>
+            )}
+
+            {apiCheck.status === 'error' && (
+              <span
+                className="inline-flex items-center gap-1.5 text-sm font-medium"
+                style={{ color: 'var(--accent-error)' }}
+              >
+                <WifiOff size={16} aria-hidden="true" />
+                <span>
+                  {apiCheck.message}
+                  {apiCheck.latencyMs !== undefined
+                    ? ` (${apiCheck.latencyMs} мс)`
+                    : ''}
+                </span>
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="ios-zoom-check"
+            className="block text-sm font-medium"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            Проверка поля ввода на iPhone (16px против авто-зума Safari)
+          </label>
+          <input
+            id="ios-zoom-check"
+            type="text"
+            value={noteInput}
+            onChange={(e) => setNoteInput(e.target.value)}
+            placeholder="Короткий инсайт по теме..."
+            className="mt-2 min-h-[44px] w-full rounded-md border px-3 py-2 outline-none"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-hairline)',
+              color: 'var(--text-primary)',
+            }}
+          />
+        </div>
       </section>
     </main>
   );

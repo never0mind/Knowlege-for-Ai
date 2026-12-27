@@ -1,5 +1,6 @@
+/* Светлая тема: Warm Paper (день / iPhone на улице) */
 :root,
-[data-theme='light'] {
+[data-palette='paper'] {
   --bg-canvas: #FAF8F4;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F2EFE9;
@@ -9,7 +10,7 @@
   --text-secondary: #57534E;
   --text-muted: #6B655F;
 
-  --accent-primary: #B84A27;
+  --accent-primary: #264E78;
   --accent-success: #2A6B52;
   --accent-info: #264E78;
   --accent-warn: #8E5B13;
@@ -19,22 +20,81 @@
   color-scheme: light;
 }
 
-[data-theme='dark'] {
-  --bg-canvas: #161513;
-  --bg-surface: #1F1D1A;
-  --bg-subtle: #282521;
-  --border-hairline: #302C27;
+[data-palette='paper'][data-accent='terracotta'] {
+  --accent-primary: #B84A27;
+}
 
-  --text-primary: #F2EFE9;
-  --text-secondary: #B5AEA4;
-  --text-muted: #968F85;
+/* Тёмная тема 1: Вечерний сланец (Midnight Slate — по умолчанию) */
+[data-palette='slate'] {
+  --bg-canvas: #161D29;
+  --bg-surface: #1E2736;
+  --bg-subtle: #263144;
+  --border-hairline: #324056;
 
-  --accent-primary: #E07A56;
-  --accent-success: #5CA887;
-  --accent-info: #6E99C7;
-  --accent-warn: #D9A14A;
-  --accent-error: #E06B64;
-  --text-on-accent: #161513;
+  --text-primary: #E6ECF5;
+  --text-secondary: #B0BDD1;
+  --text-muted: #8796AD;
+
+  --accent-primary: #5B9BF8;
+  --accent-success: #34C78A;
+  --accent-info: #73B3FF;
+  --accent-warn: #E5A949;
+  --accent-error: #F06E68;
+  --text-on-accent: #0F172A;
 
   color-scheme: dark;
+}
+
+/* Тёмная тема 2: Глубокий синий (Deep Navy) */
+[data-palette='navy'] {
+  --bg-canvas: #0F172A;
+  --bg-surface: #172136;
+  --bg-subtle: #1F2B44;
+  --border-hairline: #2D3C5C;
+
+  --text-primary: #EAF0F8;
+  --text-secondary: #B3C2D9;
+  --text-muted: #889BB8;
+
+  --accent-primary: #5B9BF8;
+  --accent-success: #34C78A;
+  --accent-info: #73B3FF;
+  --accent-warn: #E5A949;
+  --accent-error: #F06E68;
+  --text-on-accent: #0F172A;
+
+  color-scheme: dark;
+}
+
+/* Тёмная тема 3: Мягкий графит (Soft Graphite) */
+[data-palette='graphite'] {
+  --bg-canvas: #1C1E22;
+  --bg-surface: #24272D;
+  --bg-subtle: #2D3139;
+  --border-hairline: #3B404B;
+
+  --text-primary: #EAECEF;
+  --text-secondary: #B5BAC4;
+  --text-muted: #8E95A2;
+
+  --accent-primary: #5B9BF8;
+  --accent-success: #34C78A;
+  --accent-info: #73B3FF;
+  --accent-warn: #E5A949;
+  --accent-error: #F06E68;
+  --text-on-accent: #0F172A;
+
+  color-scheme: dark;
+}
+
+/* Альтернативный тёплый акцент на тёмных сланцевых фонах */
+[data-palette='slate'][data-accent='terracotta'],
+[data-palette='navy'][data-accent='terracotta'],
+[data-palette='graphite'][data-accent='terracotta'] {
+  --accent-primary: #E08A60;
+  --accent-success: #5CA887;
+  --accent-info: #6EA8FE;
+  --accent-warn: #D9A14A;
+  --accent-error: #E06B64;
+  --text-on-accent: #161D29;
 }

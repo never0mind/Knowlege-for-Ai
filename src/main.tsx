@@ -1,13 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { initTheme } from '@/hooks/useTheme';
-import { initSerifFont } from '@/hooks/useSerifFont';
+import { initAppearance } from '@/hooks/useAppearance';
 import '@/styles/fonts';
 import '@/styles/globals.css';
 import { App } from '@/App';
 
-initTheme();
-initSerifFont();
+initAppearance();
 
 const rootEl = document.getElementById('root');
 if (!rootEl) {

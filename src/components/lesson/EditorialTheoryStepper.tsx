@@ -142,7 +142,7 @@ function AnchorBlock({ anchor }: { anchor: NonNullable<TheorySection['anchor']> 
           </p>
         )}
         <p
-          className="font-mono-num mt-2 overflow-x-auto text-base font-medium sm:text-lg"
+          className="font-formula mt-2 overflow-x-auto text-base font-medium sm:text-lg"
           style={{ color: 'var(--text-primary)' }}
         >
           {anchor.expression}

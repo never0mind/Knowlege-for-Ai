@@ -1,17 +1,12 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Moon, Monitor, Sun, Type } from 'lucide-react';
-import { type ThemePreference, useTheme } from '@/hooks/useTheme';
-import { useSerifFont } from '@/hooks/useSerifFont';
-
-const THEME_OPTIONS: Array<{
-  value: ThemePreference;
-  label: string;
-  icon: typeof Sun;
-}> = [
-  { value: 'system', label: 'Авто', icon: Monitor },
-  { value: 'light', label: 'Бумага', icon: Sun },
-  { value: 'dark', label: 'Чернила', icon: Moon },
-];
+import { Moon, SlidersHorizontal, Sun } from 'lucide-react';
+import {
+  type AccentChoice,
+  type FontPreset,
+  type PaletteChoice,
+  useAppearance,
+} from '@/hooks/useAppearance';
 
 const NAV_LINKS = [
   { to: '/', label: 'Карта' },
@@ -20,10 +15,56 @@ const NAV_LINKS = [
   { to: '/design-proof', label: 'Витрина' },
 ];
 
+const PALETTE_OPTIONS: Array<{ value: PaletteChoice; label: string; swatch: string }> = [
+  { value: 'slate', label: 'Сланец', swatch: '#161D29' },
+  { value: 'navy', label: 'Синий', swatch: '#0F172A' },
+  { value: 'graphite', label: 'Графит', swatch: '#1C1E22' },
+  { value: 'paper', label: 'Бумага', swatch: '#FAF8F4' },
+];
+
+const ACCENT_OPTIONS: Array<{ value: AccentChoice; label: string; swatch: string }> = [
+  { value: 'cobalt', label: 'Синий', swatch: '#5B9BF8' },
+  { value: 'terracotta', label: 'Терракота', swatch: '#E08A60' },
+];
+
+const FONT_OPTIONS: Array<{ value: FontPreset; label: string }> = [
+  { value: 'clean-inter', label: 'Inter + цитаты' },
+  { value: 'editorial-serif', label: 'Source Serif + Inter' },
+  { value: 'soft-onest', label: 'Onest + цитаты' },
+];
+
 export function Header() {
-  const { preference, setPreference } = useTheme();
-  const { serifFont, toggleSerifFont } = useSerifFont();
+  const {
+    palette,
+    accent,
+    fontPreset,
+    isLight,
+    setPalette,
+    setAccent,
+    setFontPreset,
+    toggleDayNight,
+  } = useAppearance();
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') setMenuOpen(false);
+    }
+    function handleClickOutside(e: MouseEvent) {
+      if (panelRef.current && !panelRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+    window.addEventListener('keydown', handleKey);
+    window.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      window.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [menuOpen]);
 
   return (
     <header
@@ -33,17 +74,17 @@ export function Header() {
         backgroundColor: 'var(--bg-canvas)',
       }}
     >
-      <div className="mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-        <div className="flex flex-wrap items-center gap-4">
+      <div className="mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
           <Link
             to="/"
-            className="font-editorial inline-flex min-h-[44px] items-center text-xl font-semibold tracking-tight"
+            className="font-editorial inline-flex min-h-[44px] items-center text-lg font-semibold tracking-tight sm:text-xl"
             style={{ color: 'var(--text-primary)' }}
           >
             Skill OS
           </Link>
 
-          <nav aria-label="Основная навигация" className="flex items-center gap-1">
+          <nav aria-label="Основная навигация" className="flex items-center gap-0.5 sm:gap-1">
             {NAV_LINKS.map((link) => {
               const active =
                 link.to === '/'
@@ -53,7 +94,7 @@ export function Header() {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="inline-flex min-h-[44px] items-center rounded px-2.5 text-sm font-medium transition-colors"
+                  className="inline-flex min-h-[44px] items-center rounded px-2 text-xs font-medium transition-colors sm:px-2.5 sm:text-sm"
                   style={{
                     color: active ? 'var(--accent-primary)' : 'var(--text-secondary)',
                     backgroundColor: active ? 'var(--bg-subtle)' : 'transparent',
@@ -66,56 +107,155 @@ export function Header() {
           </nav>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div ref={panelRef} className="relative flex items-center gap-1.5">
           <button
             type="button"
-            onClick={toggleSerifFont}
-            title="Переключить шрифт заголовков (Source Serif 4 / Literata)"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors"
+            onClick={toggleDayNight}
+            aria-label={isLight ? 'Переключить на тёмный фон' : 'Переключить на светлый фон'}
+            title={isLight ? 'Тёмный режим' : 'Светлый режим'}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border transition-colors"
             style={{
               borderColor: 'var(--border-hairline)',
               backgroundColor: 'var(--bg-surface)',
               color: 'var(--text-primary)',
             }}
           >
-            <Type size={14} strokeWidth={1.75} aria-hidden="true" />
-            <span className="font-editorial">
-              {serifFont === 'source-serif-4' ? 'Source Serif 4' : 'Literata'}
-            </span>
+            {isLight ? (
+              <Moon size={16} strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Sun size={16} strokeWidth={1.75} aria-hidden="true" />
+            )}
           </button>
 
-          <nav
-            aria-label="Переключение темы"
-            className="inline-flex rounded-md border p-0.5"
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors sm:text-sm"
             style={{
-              borderColor: 'var(--border-hairline)',
-              backgroundColor: 'var(--bg-subtle)',
+              borderColor: menuOpen ? 'var(--accent-primary)' : 'var(--border-hairline)',
+              backgroundColor: 'var(--bg-surface)',
+              color: 'var(--text-primary)',
             }}
           >
-            {THEME_OPTIONS.map((opt) => {
-              const Icon = opt.icon;
-              const active = preference === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => setPreference(opt.value)}
-                  aria-pressed={active}
-                  className="inline-flex min-h-[44px] items-center gap-1 rounded px-2.5 text-xs font-medium transition-colors sm:text-sm"
-                  style={{
-                    backgroundColor: active ? 'var(--bg-surface)' : 'transparent',
-                    color: active ? 'var(--text-primary)' : 'var(--text-muted)',
-                    border: active
-                      ? '1px solid var(--border-hairline)'
-                      : '1px solid transparent',
-                  }}
+            <SlidersHorizontal size={15} strokeWidth={1.75} aria-hidden="true" />
+            <span>Вид</span>
+          </button>
+
+          {menuOpen && (
+            <div
+              role="dialog"
+              aria-label="Настройки фона и шрифта"
+              className="absolute right-0 top-[calc(100%+8px)] z-50 w-[290px] max-w-[calc(100vw-2rem)] space-y-4 rounded-lg border p-4"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-hairline)',
+              }}
+            >
+              <div>
+                <p
+                  className="font-mono-num text-xs uppercase tracking-wider"
+                  style={{ color: 'var(--text-muted)' }}
                 >
-                  <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
-                  <span>{opt.label}</span>
-                </button>
-              );
-            })}
-          </nav>
+                  Задний фон
+                </p>
+                <div className="mt-2 grid grid-cols-2 gap-1.5">
+                  {PALETTE_OPTIONS.map((opt) => {
+                    const active = palette === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setPalette(opt.value)}
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-md border px-2.5 text-xs font-medium"
+                        style={{
+                          backgroundColor: active ? 'var(--bg-subtle)' : 'var(--bg-canvas)',
+                          borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        <span
+                          className="h-3.5 w-3.5 shrink-0 rounded-full border"
+                          style={{
+                            backgroundColor: opt.swatch,
+                            borderColor: 'var(--border-hairline)',
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <p
+                  className="font-mono-num text-xs uppercase tracking-wider"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Акцент
+                </p>
+                <div className="mt-2 grid grid-cols-2 gap-1.5">
+                  {ACCENT_OPTIONS.map((opt) => {
+                    const active = accent === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setAccent(opt.value)}
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-md border px-2.5 text-xs font-medium"
+                        style={{
+                          backgroundColor: active ? 'var(--bg-subtle)' : 'var(--bg-canvas)',
+                          borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        <span
+                          className="h-3.5 w-3.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: opt.swatch }}
+                          aria-hidden="true"
+                        />
+                        <span>{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <p
+                  className="font-mono-num text-xs uppercase tracking-wider"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Шрифт
+                </p>
+                <div className="mt-2 space-y-1.5">
+                  {FONT_OPTIONS.map((opt) => {
+                    const active = fontPreset === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setFontPreset(opt.value)}
+                        className="flex min-h-[44px] w-full items-center justify-between rounded-md border px-3 text-left text-xs font-medium"
+                        style={{
+                          backgroundColor: active ? 'var(--bg-subtle)' : 'var(--bg-canvas)',
+                          borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        <span>{opt.label}</span>
+                        {active && (
+                          <span style={{ color: 'var(--accent-primary)' }}>Выбрано</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </header>
