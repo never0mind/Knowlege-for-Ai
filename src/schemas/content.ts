@@ -375,6 +375,7 @@ export const TheoryAnchorSchema = z.discriminatedUnion('kind', [
     kind: z.literal('formula'),
     title: z.string().optional(),
     expression: z.string().min(1),
+    latex: z.string().min(1).optional(),
     note: z.string().optional(),
   }),
   z.object({

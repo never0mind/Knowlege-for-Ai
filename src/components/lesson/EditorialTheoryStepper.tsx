@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import type { TheorySection, TopicUnit } from '@/schemas/content';
+import { MathFormula } from '@/components/MathFormula';
 
 type CaseItem = NonNullable<TheorySection['cases']>[number];
 type ObjectionCheckItem = NonNullable<TheorySection['objection_checks']>[number];
@@ -141,12 +142,11 @@ function AnchorBlock({ anchor }: { anchor: NonNullable<TheorySection['anchor']> 
             {anchor.title}
           </p>
         )}
-        <p
-          className="font-formula mt-2 overflow-x-auto text-base font-medium sm:text-lg"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {anchor.expression}
-        </p>
+        <MathFormula
+          expression={anchor.expression}
+          latex={anchor.latex}
+          className="mt-2"
+        />
         {anchor.note && (
           <p
             className="prose-measure mt-2 text-sm"

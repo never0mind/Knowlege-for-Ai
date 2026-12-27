@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Moon, SlidersHorizontal, Sun } from 'lucide-react';
-import {
-  type AccentChoice,
-  type BodyWeight,
-  type FontPreset,
-  type PaletteChoice,
-  useAppearance,
-} from '@/hooks/useAppearance';
+import { Moon, Palette, Sun } from 'lucide-react';
+import { type PaletteChoice, useAppearance } from '@/hooks/useAppearance';
 
 const NAV_LINKS = [
   { to: '/', label: 'Карта' },
@@ -17,40 +11,14 @@ const NAV_LINKS = [
 ];
 
 const PALETTE_OPTIONS: Array<{ value: PaletteChoice; label: string; swatch: string }> = [
-  { value: 'slate', label: 'Сланец', swatch: '#161D29' },
   { value: 'navy', label: 'Синий', swatch: '#0F172A' },
+  { value: 'slate', label: 'Сланец', swatch: '#161D29' },
   { value: 'graphite', label: 'Графит', swatch: '#1C1E22' },
   { value: 'paper', label: 'Бумага', swatch: '#FAF8F4' },
 ];
 
-const ACCENT_OPTIONS: Array<{ value: AccentChoice; label: string; swatch: string }> = [
-  { value: 'cobalt', label: 'Синий', swatch: '#5B9BF8' },
-  { value: 'terracotta', label: 'Терракота', swatch: '#E08A60' },
-];
-
-const FONT_OPTIONS: Array<{ value: FontPreset; label: string }> = [
-  { value: 'source-sans-3', label: 'Source Sans 3' },
-  { value: 'ibm-plex-sans', label: 'IBM Plex Sans' },
-  { value: 'manrope', label: 'Manrope' },
-  { value: 'pt-sans', label: 'PT Sans' },
-  { value: 'source-serif-text', label: 'Source Serif 4 (книга)' },
-];
-
-const WEIGHT_OPTIONS: BodyWeight[] = [400, 430, 460, 500];
-
 export function Header() {
-  const {
-    palette,
-    accent,
-    fontPreset,
-    bodyWeight,
-    isLight,
-    setPalette,
-    setAccent,
-    setFontPreset,
-    setBodyWeight,
-    toggleDayNight,
-  } = useAppearance();
+  const { palette, isLight, setPalette, toggleDayNight } = useAppearance();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -145,150 +113,56 @@ export function Header() {
               color: 'var(--text-primary)',
             }}
           >
-            <SlidersHorizontal size={15} strokeWidth={1.75} aria-hidden="true" />
-            <span>Вид</span>
+            <Palette size={15} strokeWidth={1.75} aria-hidden="true" />
+            <span>Фон</span>
           </button>
 
           {menuOpen && (
             <div
               role="dialog"
-              aria-label="Настройки фона и шрифта"
-              className="absolute right-0 top-[calc(100%+8px)] z-50 w-[300px] max-w-[calc(100vw-2rem)] space-y-4 rounded-lg border p-4"
+              aria-label="Выбор цвета заднего фона"
+              className="absolute right-0 top-[calc(100%+8px)] z-50 w-[240px] max-w-[calc(100vw-2rem)] space-y-2.5 rounded-lg border p-3.5"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-hairline)',
               }}
             >
-              <div>
-                <p
-                  className="font-mono-num text-xs uppercase tracking-wider"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  Задний фон
-                </p>
-                <div className="mt-2 grid grid-cols-2 gap-1.5">
-                  {PALETTE_OPTIONS.map((opt) => {
-                    const active = palette === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setPalette(opt.value)}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-md border px-2.5 text-xs font-medium"
+              <p
+                className="font-mono-num text-xs uppercase tracking-wider"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Цвет заднего фона
+              </p>
+              <div className="grid grid-cols-2 gap-1.5">
+                {PALETTE_OPTIONS.map((opt) => {
+                  const active = palette === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => {
+                        setPalette(opt.value);
+                        setMenuOpen(false);
+                      }}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-md border px-2.5 text-xs font-medium"
+                      style={{
+                        backgroundColor: active ? 'var(--bg-subtle)' : 'var(--bg-canvas)',
+                        borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
+                        color: 'var(--text-primary)',
+                      }}
+                    >
+                      <span
+                        className="h-3.5 w-3.5 shrink-0 rounded-full border"
                         style={{
-                          backgroundColor: active ? 'var(--bg-subtle)' : 'var(--bg-canvas)',
-                          borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
-                          color: 'var(--text-primary)',
+                          backgroundColor: opt.swatch,
+                          borderColor: 'var(--border-hairline)',
                         }}
-                      >
-                        <span
-                          className="h-3.5 w-3.5 shrink-0 rounded-full border"
-                          style={{
-                            backgroundColor: opt.swatch,
-                            borderColor: 'var(--border-hairline)',
-                          }}
-                          aria-hidden="true"
-                        />
-                        <span>{opt.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <p
-                  className="font-mono-num text-xs uppercase tracking-wider"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  Акцент
-                </p>
-                <div className="mt-2 grid grid-cols-2 gap-1.5">
-                  {ACCENT_OPTIONS.map((opt) => {
-                    const active = accent === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setAccent(opt.value)}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-md border px-2.5 text-xs font-medium"
-                        style={{
-                          backgroundColor: active ? 'var(--bg-subtle)' : 'var(--bg-canvas)',
-                          borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
-                          color: 'var(--text-primary)',
-                        }}
-                      >
-                        <span
-                          className="h-3.5 w-3.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: opt.swatch }}
-                          aria-hidden="true"
-                        />
-                        <span>{opt.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <p
-                  className="font-mono-num text-xs uppercase tracking-wider"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  Шрифт абзацев
-                </p>
-                <div className="mt-2 space-y-1.5">
-                  {FONT_OPTIONS.map((opt) => {
-                    const active = fontPreset === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setFontPreset(opt.value)}
-                        className="flex min-h-[44px] w-full items-center justify-between rounded-md border px-3 text-left text-xs font-medium"
-                        style={{
-                          backgroundColor: active ? 'var(--bg-subtle)' : 'var(--bg-canvas)',
-                          borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
-                          color: 'var(--text-primary)',
-                        }}
-                      >
-                        <span>{opt.label}</span>
-                        {active && (
-                          <span style={{ color: 'var(--accent-primary)' }}>Выбрано</span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <p
-                  className="font-mono-num text-xs uppercase tracking-wider"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  Жирность текста
-                </p>
-                <div className="mt-2 grid grid-cols-4 gap-1.5">
-                  {WEIGHT_OPTIONS.map((w) => {
-                    const active = bodyWeight === w;
-                    return (
-                      <button
-                        key={w}
-                        type="button"
-                        onClick={() => setBodyWeight(w)}
-                        className="font-mono-num min-h-[44px] rounded-md border text-xs font-medium"
-                        style={{
-                          backgroundColor: active ? 'var(--bg-subtle)' : 'var(--bg-canvas)',
-                          borderColor: active ? 'var(--accent-primary)' : 'var(--border-hairline)',
-                          color: active ? 'var(--accent-primary)' : 'var(--text-primary)',
-                        }}
-                      >
-                        {w}
-                      </button>
-                    );
-                  })}
-                </div>
+                        aria-hidden="true"
+                      />
+                      <span>{opt.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}

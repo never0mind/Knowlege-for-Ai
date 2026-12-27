@@ -1,51 +1,5 @@
-/* Светлая тема: Warm Paper (день / iPhone на улице) */
+/* По умолчанию: Глубокий синий (Deep Navy) + Тёплая терракота */
 :root,
-[data-palette='paper'] {
-  --bg-canvas: #FAF8F4;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F2EFE9;
-  --border-hairline: #E5DFD5;
-
-  --text-primary: #1C1917;
-  --text-secondary: #57534E;
-  --text-muted: #6B655F;
-
-  --accent-primary: #264E78;
-  --accent-success: #2A6B52;
-  --accent-info: #264E78;
-  --accent-warn: #8E5B13;
-  --accent-error: #B4342D;
-  --text-on-accent: #FFFFFF;
-
-  color-scheme: light;
-}
-
-[data-palette='paper'][data-accent='terracotta'] {
-  --accent-primary: #B84A27;
-}
-
-/* Тёмная тема 1: Вечерний сланец (Midnight Slate — по умолчанию) */
-[data-palette='slate'] {
-  --bg-canvas: #161D29;
-  --bg-surface: #1E2736;
-  --bg-subtle: #263144;
-  --border-hairline: #324056;
-
-  --text-primary: #E6ECF5;
-  --text-secondary: #B0BDD1;
-  --text-muted: #8796AD;
-
-  --accent-primary: #5B9BF8;
-  --accent-success: #34C78A;
-  --accent-info: #73B3FF;
-  --accent-warn: #E5A949;
-  --accent-error: #F06E68;
-  --text-on-accent: #0F172A;
-
-  color-scheme: dark;
-}
-
-/* Тёмная тема 2: Глубокий синий (Deep Navy) */
 [data-palette='navy'] {
   --bg-canvas: #0F172A;
   --bg-surface: #172136;
@@ -56,17 +10,38 @@
   --text-secondary: #B3C2D9;
   --text-muted: #889BB8;
 
-  --accent-primary: #5B9BF8;
-  --accent-success: #34C78A;
-  --accent-info: #73B3FF;
-  --accent-warn: #E5A949;
-  --accent-error: #F06E68;
-  --text-on-accent: #0F172A;
+  --accent-primary: #E08A60;
+  --accent-success: #5CA887;
+  --accent-info: #6EA8FE;
+  --accent-warn: #D9A14A;
+  --accent-error: #E06B64;
+  --text-on-accent: #161D29;
 
   color-scheme: dark;
 }
 
-/* Тёмная тема 3: Мягкий графит (Soft Graphite) */
+/* Тёмный вариант 2: Вечерний сланец (Midnight Slate) */
+[data-palette='slate'] {
+  --bg-canvas: #161D29;
+  --bg-surface: #1E2736;
+  --bg-subtle: #263144;
+  --border-hairline: #324056;
+
+  --text-primary: #E6ECF5;
+  --text-secondary: #B0BDD1;
+  --text-muted: #8796AD;
+
+  --accent-primary: #E08A60;
+  --accent-success: #5CA887;
+  --accent-info: #6EA8FE;
+  --accent-warn: #D9A14A;
+  --accent-error: #E06B64;
+  --text-on-accent: #161D29;
+
+  color-scheme: dark;
+}
+
+/* Тёмный вариант 3: Мягкий графит (Soft Graphite) */
 [data-palette='graphite'] {
   --bg-canvas: #1C1E22;
   --bg-surface: #24272D;
@@ -77,24 +52,33 @@
   --text-secondary: #B5BAC4;
   --text-muted: #8E95A2;
 
-  --accent-primary: #5B9BF8;
-  --accent-success: #34C78A;
-  --accent-info: #73B3FF;
-  --accent-warn: #E5A949;
-  --accent-error: #F06E68;
-  --text-on-accent: #0F172A;
-
-  color-scheme: dark;
-}
-
-/* Альтернативный тёплый акцент на тёмных сланцевых фонах */
-[data-palette='slate'][data-accent='terracotta'],
-[data-palette='navy'][data-accent='terracotta'],
-[data-palette='graphite'][data-accent='terracotta'] {
   --accent-primary: #E08A60;
   --accent-success: #5CA887;
   --accent-info: #6EA8FE;
   --accent-warn: #D9A14A;
   --accent-error: #E06B64;
   --text-on-accent: #161D29;
+
+  color-scheme: dark;
+}
+
+/* Светлая тема: Warm Paper (день / iPhone на улице) */
+[data-palette='paper'] {
+  --bg-canvas: #FAF8F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2EFE9;
+  --border-hairline: #E5DFD5;
+
+  --text-primary: #1C1917;
+  --text-secondary: #57534E;
+  --text-muted: #6B655F;
+
+  --accent-primary: #B84A27;
+  --accent-success: #2A6B52;
+  --accent-info: #264E78;
+  --accent-warn: #8E5B13;
+  --accent-error: #B4342D;
+  --text-on-accent: #FFFFFF;
+
+  color-scheme: light;
 }
