@@ -184,7 +184,7 @@ export function DesignProofPage() {
           >
             <div>
               <p className="font-ui text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                1. Вклад на покрытие и логистика невыкупа (м0-01)
+                1. Вклад на покрытие и логистика невыкупа (m0-01)
               </p>
               <MathFormula expression="Вклад = Цена - (Закупка + Комиссия + Логистика_на_выкуп); Логистика_на_выкуп = Прямая / p + Обратная * (1 - p) / p" />
             </div>

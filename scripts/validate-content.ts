@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import katex from 'katex';
 import { ContentUnitSchema, type ContentUnit } from '../src/schemas/content';
 import { lintModuleContent } from '../src/schemas/contentLint';
 import { evaluateP1Model } from '../src/engine/p1-models';
+import { expressionToLatex } from '../src/utils/formulaToLatex';
 
 const ROOT_DIR = process.cwd();
 const DEMO_DIR = path.join(ROOT_DIR, 'content', 'demo');
@@ -66,6 +68,26 @@ function validateGroup(
     seenIds.set(unit.id, relPath);
 
     if (unit.kind === 'topic') {
+      for (const section of unit.steps.theory_sections) {
+        if (section.anchor?.kind === 'formula') {
+          try {
+            const latex = expressionToLatex(
+              section.anchor.expression,
+              section.anchor.latex,
+            );
+            katex.renderToString(latex, {
+              displayMode: true,
+              throwOnError: true,
+              strict: false,
+              trust: false,
+            });
+          } catch (err) {
+            errors.push(
+              `[${groupName}] ${relPath}: formula in section "${section.id}" failed KaTeX render (${String(err)})`,
+            );
+          }
+        }
+      }
       if (groupName === 'modules') {
         const firstSection = unit.steps.theory_sections[0];
         if (!firstSection?.pre_challenge_feedback) {
