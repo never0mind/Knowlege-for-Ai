@@ -2,7 +2,9 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -20,6 +22,13 @@ import {
   type UnitProgress,
 } from '@/schemas/progress';
 import { addDaysIso, getNextReviewIntervalDays } from '@/store/retrieval';
+import { mergeSyncPayload } from '@/sync/merge';
+import {
+  browserSyncStorage,
+  calcBackoffMs,
+  syncOnce,
+  type SyncStatus,
+} from '@/sync/syncManager';
 
 const STORAGE_KEY = 'skill-os-progress-v1';
 
@@ -527,6 +536,16 @@ interface ProgressContextValue {
     missionUnitId?: string,
   ) => void;
   replacePayload: (next: SyncPayload) => void;
+  syncStatus: SyncStatus;
+  syncError: string | null;
+  lastSyncedAt: string | null;
+  gistId: string | null;
+  hasToken: boolean;
+  triggerSync: () => Promise<void>;
+  connectGist: (token: string, manualGistId?: string) => Promise<void>;
+  disconnectGist: () => void;
+  exportBackup: () => string;
+  importBackup: (jsonText: string) => { ok: boolean; message: string };
 }
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
@@ -535,16 +554,213 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const [payload, setPayload] = useState<SyncPayload>(() =>
     loadProgressFromStorage(),
   );
+  const payloadRef = useRef(payload);
+  payloadRef.current = payload;
+
+  const [hasToken, setHasToken] = useState(() =>
+    Boolean(browserSyncStorage.getToken()),
+  );
+  const [gistId, setGistId] = useState<string | null>(() =>
+    browserSyncStorage.getGistId(),
+  );
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(() =>
+    browserSyncStorage.getLastSyncedAt(),
+  );
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>(() => {
+    if (!browserSyncStorage.getToken()) return 'unconfigured';
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return 'offline';
+    }
+    return browserSyncStorage.isDirty() ? 'pending' : 'synced';
+  });
+
+  const retryCountRef = useRef(0);
+  const debounceTimerRef = useRef<number | null>(null);
+  const retryTimerRef = useRef<number | null>(null);
+  const inFlightRef = useRef(false);
+
+  const clearTimers = useCallback(() => {
+    if (debounceTimerRef.current !== null) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
+  }, []);
+
+  const runSync = useCallback(async () => {
+    if (inFlightRef.current) return;
+    if (!browserSyncStorage.getToken()) {
+      setSyncStatus('unconfigured');
+      return;
+    }
+
+    inFlightRef.current = true;
+    setSyncStatus('syncing');
+    setSyncError(null);
+
+    try {
+      const outcome = await syncOnce(payloadRef.current, (merged) => {
+        payloadRef.current = merged;
+        saveProgressToStorage(merged);
+        setPayload(merged);
+      });
+
+      setGistId(browserSyncStorage.getGistId());
+      if (outcome.syncedAt) {
+        setLastSyncedAt(outcome.syncedAt);
+      }
+
+      if (outcome.status === 'synced') {
+        retryCountRef.current = 0;
+        setSyncStatus('synced');
+      } else if (outcome.status === 'offline') {
+        setSyncStatus('offline');
+      } else if (outcome.status === 'unconfigured') {
+        setSyncStatus('unconfigured');
+      } else {
+        setSyncStatus('error');
+        setSyncError(outcome.errorMessage ?? 'Ошибка синхронизации');
+        if (!outcome.stopRetries) {
+          const delay = calcBackoffMs(retryCountRef.current);
+          retryCountRef.current += 1;
+          retryTimerRef.current = window.setTimeout(() => {
+            void runSync();
+          }, delay);
+        }
+      }
+    } finally {
+      inFlightRef.current = false;
+    }
+  }, []);
+
+  const scheduleDebouncedSync = useCallback(() => {
+    if (!browserSyncStorage.getToken()) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setSyncStatus('offline');
+      return;
+    }
+    setSyncStatus('pending');
+    if (debounceTimerRef.current !== null) {
+      window.clearTimeout(debounceTimerRef.current);
+    }
+    debounceTimerRef.current = window.setTimeout(() => {
+      void runSync();
+    }, 2500);
+  }, [runSync]);
+
+  useEffect(() => {
+    if (browserSyncStorage.getToken()) {
+      void runSync();
+    }
+    const handleOnline = () => {
+      if (browserSyncStorage.getToken()) {
+        void runSync();
+      }
+    };
+    const handleOffline = () => {
+      if (browserSyncStorage.getToken()) {
+        setSyncStatus('offline');
+      }
+    };
+    const handleVisibility = () => {
+      if (
+        document.visibilityState === 'visible' &&
+        browserSyncStorage.getToken() &&
+        browserSyncStorage.isDirty()
+      ) {
+        void runSync();
+      }
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      clearTimers();
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [runSync, clearTimers]);
 
   const updatePayload = useCallback(
     (updater: (prev: SyncPayload) => SyncPayload) => {
       setPayload((prev) => {
         const next = updater(prev);
+        payloadRef.current = next;
         saveProgressToStorage(next);
         return next;
       });
+      browserSyncStorage.setDirty(true);
+      scheduleDebouncedSync();
     },
+    [scheduleDebouncedSync],
+  );
+
+  const connectGist = useCallback(
+    async (token: string, manualGistId?: string) => {
+      clearTimers();
+      retryCountRef.current = 0;
+      const cleanToken = token.trim();
+      const cleanGistId = manualGistId?.trim() || null;
+      browserSyncStorage.setToken(cleanToken);
+      browserSyncStorage.setGistId(cleanGistId);
+      browserSyncStorage.setEtag(null);
+      setHasToken(Boolean(cleanToken));
+      setGistId(cleanGistId);
+      await runSync();
+    },
+    [clearTimers, runSync],
+  );
+
+  const disconnectGist = useCallback(() => {
+    clearTimers();
+    browserSyncStorage.setToken(null);
+    browserSyncStorage.setGistId(null);
+    browserSyncStorage.setEtag(null);
+    browserSyncStorage.setDirty(false);
+    setHasToken(false);
+    setGistId(null);
+    setSyncError(null);
+    setSyncStatus('unconfigured');
+  }, [clearTimers]);
+
+  const exportBackup = useCallback(
+    () => JSON.stringify(payloadRef.current, null, 2),
     [],
+  );
+
+  const importBackup = useCallback(
+    (jsonText: string): { ok: boolean; message: string } => {
+      let raw: unknown;
+      try {
+        raw = JSON.parse(jsonText);
+      } catch {
+        return { ok: false, message: 'Файл не является корректным JSON' };
+      }
+      const parsed = SyncPayloadSchema.safeParse(raw);
+      if (!parsed.success) {
+        return {
+          ok: false,
+          message: 'Структура JSON не соответствует формату Skill OS',
+        };
+      }
+      const merged = mergeSyncPayload(parsed.data, payloadRef.current);
+      payloadRef.current = merged;
+      saveProgressToStorage(merged);
+      setPayload(merged);
+      browserSyncStorage.setDirty(true);
+      scheduleDebouncedSync();
+      return {
+        ok: true,
+        message: `Импортировано и объединено тем: ${Object.keys(merged.user_progress).length}`,
+      };
+    },
+    [scheduleDebouncedSync],
   );
 
   const getUnitProgress = useCallback(
@@ -620,11 +836,37 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
           progressReducers.addFieldLog(p, input, missionUnitId),
         ),
       replacePayload: (next) => {
+        payloadRef.current = next;
         saveProgressToStorage(next);
         setPayload(next);
       },
+      syncStatus,
+      syncError,
+      lastSyncedAt,
+      gistId,
+      hasToken,
+      triggerSync: runSync,
+      connectGist,
+      disconnectGist,
+      exportBackup,
+      importBackup,
     }),
-    [payload, getUnitProgress, isDependencyMet, updatePayload],
+    [
+      payload,
+      getUnitProgress,
+      isDependencyMet,
+      updatePayload,
+      syncStatus,
+      syncError,
+      lastSyncedAt,
+      gistId,
+      hasToken,
+      runSync,
+      connectGist,
+      disconnectGist,
+      exportBackup,
+      importBackup,
+    ],
   );
 
   return (

@@ -1,6 +1,7 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProgressProvider } from '@/store/progressStore';
 import { Header } from '@/components/Header';
+import { UpdatePromptBanner } from '@/components/UpdatePromptBanner';
 import { CourseMapPage } from '@/pages/CourseMapPage';
 import { UnitPage } from '@/pages/UnitPage';
 import { RetrievalPage } from '@/pages/RetrievalPage';
@@ -20,6 +21,7 @@ export function App() {
           <Route path="/design-proof" element={<DesignProofPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <UpdatePromptBanner />
       </HashRouter>
     </ProgressProvider>
   );
